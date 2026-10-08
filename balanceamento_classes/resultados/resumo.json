@@ -1,0 +1,17 @@
+{
+  "base": {
+    "alunos": 307132,
+    "classe_0": 294686,
+    "classe_1": 12446,
+    "escolas": 3858
+  },
+  "melhor_compromisso": "sem_demografia_direta",
+  "modelos": {
+    "completo": {"f2": 0.389004, "recall": 0.564840, "precisao": 0.173259, "pr_auc": 0.191680},
+    "sem_idade": {"f2": 0.377487, "recall": 0.536799, "precisao": 0.172596, "pr_auc": 0.178540},
+    "sem_demografia_direta": {"f2": 0.377293, "recall": 0.536317, "precisao": 0.172592, "pr_auc": 0.174022},
+    "sem_idade_reprovacao": {"f2": 0.233277, "recall": 0.494617, "precisao": 0.074925, "pr_auc": 0.086690},
+    "sem_demografia_reprovacao": {"f2": 0.224930, "recall": 0.486341, "precisao": 0.071406, "pr_auc": 0.080500}
+  },
+  "conclusao": "A retirada de idade, gênero e INSE reduziu parte das disparidades com pequena perda de desempenho. A disparidade por idade permaneceu alta. A retirada de reprovação reduziu a disparidade etária, mas piorou o desempenho e outras disparidades."
+}
