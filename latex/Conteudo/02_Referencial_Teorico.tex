@@ -1,0 +1,196 @@
+\chapter{Revisão de Literatura}
+
+Este capítulo apresenta a revisão da literatura que fundamenta os temas abordados neste trabalho, estando dividido em duas seções principais. A primeira seção contempla o estudo de Inteligência Artificial, \textit{Machine Learning}, técnicas de aprendizado de máquina, métodos de avaliação de desempenho e mineração de dados. A segunda seção aborda o contexto da pesquisa, discutindo a evasão escolar no Brasil, seus principais fatores e suas possíveis consequências.
+
+
+\section{Inteligência Artificial}
+Segundo \citeonline{sichman2021}, a Inteligência Artificial (IA) não possui uma definição acadêmica, apesar de consistir em um ramo da computação cujo objetivo é solucionar problemas a partir de modelos, técnicas, tecnologias e paradigmas.
+
+Essa indefinição do conceito é reforçada por \citeonline{jiang2022}, que apontam que há diversas definições de IA e que, por exemplo, no Teste de Turing, ela é definida como a habilidade da máquina de se comunicar sem transparecer sua identidade. Além disso, complementam que campos de pesquisa da IA, além da computação, incluem sistemas e engenharia, neurociência, psicologia, ciência cognitiva, matemática e outros.
+
+Por fim, \citeonline{russell2020} enfatizam a abordagem de agentes racionais para a Inteligência Artificial, como um sistema que executa ações que maximizam os melhores resultados possíveis ou, em situações de incerteza, os melhores resultados esperados, operando autonomamente e se adaptando a mudanças.
+
+Dessa forma, neste trabalho, a Inteligência Artificial será tratada sob a perspectiva dos agentes racionais, visto que os modelos preditivos desenvolvidos buscarão utilizar dados históricos e variáveis educacionais para inferir padrões associados à evasão escolar.
+
+\section{Machine Learning}
+O campo do Aprendizado de Máquina \textit{(Machine Learning)} fundamenta-se no desenvolvimento de sistemas capazes de aprender a partir de dados históricos, em vez de depender estritamente de instruções e regras estáticas programadas manualmente. Segundo os autores \citeonline{monard2003}, Aprendizado de Máquina é uma área de Inteligência Artificial focada no desenvolvimento de técnicas computacionais para o aprendizado e de sistemas capazes de adquirir conhecimento de forma automatizada. Complementam também que um sistema de aprendizado consiste em um programa que toma decisões com base em experiências acumuladas de sucessos de soluções de problemas anteriores. Além disso, \citeonline{geron2021} classifica o Aprendizado de Máquina como "a ciência (e a arte) de programar computadores para que eles possam aprender com os dados". No contexto educacional, essa abordagem se mostra como uma alternativa aos métodos tradicionais de análise, pelo fato de os sistemas serem baseados em regras rígidas e pela imprecisão em mapear a evasão escolar devido à natureza dinâmica e multifatorial do problema.
+
+Sob essa ótica, os algoritmos de Aprendizado de Máquina \textit{(Machine Learning)} conseguem analisar volumes massivos de dados, como, por exemplo, neste trabalho, os microdados do SAEB. Conforme valida \citeonline{geron2021}, eles auxiliam na identificação e correlação de padrões ocultos que contribuem para a compreensão do fenômeno.
+
+Para o escopo deste trabalho, adota-se a vertente do Aprendizado Supervisionado. De acordo com \citeonline{geron2021}, essa categoria caracteriza-se pelo fato de que "os dados de treinamento que você alimenta no algoritmo incluem as soluções desejadas, chamadas de rótulos \textit{(labels)}". Dessa forma, o modelo utiliza registros anteriores de estudantes para aprender quais atributos pertencentes ao escopo pedagógico correlacionam-se ao abandono escolar, operando como um sistema de classificação binária focado na predição e identificação precoce do risco de evasão.
+
+\subsection{Técnicas de Aprendizado}
+Os sistemas de Aprendizado de Máquina podem ser classificados de acordo com o tipo e a quantidade de supervisão que recebem durante o processo de treinamento. De acordo com \citeonline{geron2021}, as principais categorias descritas pela literatura incluem o aprendizado supervisionado, o não supervisionado, o semissupervisionado e o aprendizado por reforço.
+
+Diante do objetivo deste trabalho, que consiste em predizer a propensão ao abandono escolar a partir de dados históricos rotulados, a pesquisa delimita-se ao escopo do aprendizado supervisionado. 
+
+\subsection{Aprendizado supervisionado}
+No âmbito do Aprendizado de Máquina, as técnicas dividem-se primordialmente em função da natureza dos dados disponíveis para o treinamento dos modelos. Conforme conceitua \citeonline{geron2021}, no aprendizado supervisionado, o conjunto de dados fornecido ao algoritmo inclui as soluções desejadas para cada instância, denominadas rótulos. Complementando essa definição, \citeonline{monard2003} salientam que o indutor, ou algoritmo de aprendizado, recebe um agrupamento de exemplos de treinamento cujas classes associadas já são previamente conhecidas. Estruturalmente, cada exemplo é mapeado por um vetor de atributos (características) em conjunto com o seu respectivo rótulo.
+
+Conforme apontam \citeonline{james2013islr}, no aprendizado supervisionado, para cada observação de entrada de fatores preditores, há uma resposta observada correspondente. O algoritmo atua, portanto, mapeando a função que conecta essas variáveis para prever resultados em novos dados.
+
+O propósito central do algoritmo de indução reside em construir um modelo classificador capaz de inferir corretamente a categoria de novas instâncias que ainda não foram rotuladas. De acordo com \citeonline{monard2003}, quando os rótulos das classes correspondem a valores discretos (categorias), o problema é denominado classificação; quando envolve valores contínuos (numéricos), configura-se um problema de regressão. Infere-se, portanto, que a característica definidora do aprendizado supervisionado é a dependência direta de dados previamente anotados ou rotulados.
+
+Diante da problemática delimitada neste trabalho, o foco converge para a implementação de algoritmos supervisionados voltados a problemas de classificação. Embora a saída final do modelo possa ser mapeada de forma probabilística para estimar o risco de abandono escolar, o objetivo final constitui-se em uma tarefa de classificação binária, discriminando se o estudante apresenta ou não a propensão de evadir do sistema público de ensino.
+
+Dentro do aprendizado supervisionado, este estudo aborda especificamente os problemas de Classificação. Segundo \citeonline{geron2021}, a classificação destina-se a prever classes ou categorias bem definidas. No caso da detecção da evasão no ensino médio público, o modelo opera por meio de uma classificação binária, na qual a variável dependente assume valores discretos para distinguir o estudante em situação de risco de abandono daquele que tende a permanecer na instituição.
+
+\subsection{Aprendizado não supervisionado}
+Em contrapartida às abordagens que dependem de dados previamente anotados, o aprendizado não supervisionado caracteriza-se pela ausência completa de respostas desejadas ou rótulos durante o processo de indução. Conforme conceitua \citeonline{geron2021}, nessa modalidade, o sistema investiga a estrutura intrínseca dos dados para identificar padrões, similaridades e anomalias de forma totalmente autônoma, operando sem o direcionamento explícito de um supervisor humano.
+
+\section{Métodos de validação de modelos}
+
+\subsection{Hold-out}
+O \textit{Hold-out} consiste em uma técnica de separação do conjunto de dados em dois grupos, um para treinamento e outro para validação, definidos por porcentagens fixas. Como conceituam \citeonline{monard2003}, nessa abordagem, a divisão é realizada apenas uma vez, sendo o modelo treinado no conjunto de treinamento e avaliado no conjunto de validação.
+
+\subsection{Validação cruzada}
+A Validação Cruzada é uma técnica iterativa de avaliação de modelos na qual o conjunto de dados selecionados para análise é dividido repetidamente em categorias de treinamento e validação. De acordo com \citeonline{izbicki2020aprendizado}, em cada iteração, diferentes amostras são usadas para avaliar o modelo, permitindo analisa-lo e ajusta-lo.
+
+Desta forma, ela possibilita uma estimativa do desempenho do modelo. Ao final, o desempenho é obtido pela agregação dos resultados das diferentes iterações \cite{geron2021}.
+
+\subsection{K-Fold}
+Neste método, os dados são divididos em lotes aleatórios, também chamados de \textit{k-folds}, separados de forma que tenham aproximadamente o mesmo tamanho. Em cada iteração, um único lote é separado para a avaliação do modelo, enquanto os demais são utilizados no treinamento \cite{izbicki2020aprendizado}.
+
+\subsubsection{Leave-one-Out}
+Neste método, em cada iteração, apenas um único exemplo é separado para validação, enquanto o restante do conjunto de dados é usado para treinamento. Esse processo é repetido até que todos os exemplos do conjunto tenham sido utilizados na validação ao menos uma vez \cite{izbicki2020aprendizado}.
+
+\section{Métricas de desempenho}
+A avaliação do desempenho de modelos de classificação é uma etapa crítica para garantir a confiabilidade das predições. Conforme aponta \citeonline{geron2021}, para problemas que lidam com fenômenos sociais, como a evasão escolar, a escolha das métricas deve considerar a distribuição dos dados, uma vez que a utilização isolada da acurácia pode mascarar a incapacidade do modelo de identificar a classe minoritária de interesse (os estudantes evadidos).
+
+A base para a extração das métricas de avaliação reside na construção da Matriz de Confusão. Conforme aponta \citeonline{fawcett2006roc}, essa matriz consiste em uma tabela de dupla entrada que contabiliza os acertos e erros do classificador, dividindo-os em: Verdadeiros Positivos (VP), Verdadeiros Negativos (VN), Falsos Positivos (FP) e Falsos Negativos (FN).
+
+A partir dessa estrutura, derivam-se as métricas de Precisão e Sensibilidade \textit{(Recall)}. Conforme define \citeonline{geron2021}, a Precisão mede a proporção de predições positivas corretas em relação ao total de predições classificadas como positivas pelo modelo, enquanto a Sensibilidade calcula a taxa de instâncias positivas verdadeiras que foram corretamente identificadas pelo algoritmo. No contexto da mitigação do abandono escolar, a Sensibilidade assume papel de destaque, visto que o custo social de um Falso Negativo, isto é, deixar de identificar um estudante em iminente risco de evasão, é consideravelmente mais prejudicial do que o tratamento de um Falso Positivo.
+
+Como essas duas métricas frequentemente operam em direções opostas, é necessária a observação do \textit{F1-Score}. Segundo \citeonline{provost2013datascience}, o escore F1 \textit{(F1-Score)} constitui a média harmônica entre a Precisão e a Sensibilidade, fornecendo um indicador único e equilibrado para atestar a robustez geral do modelo preditivo desenvolvido.
+
+\subsection{Matriz de confusão}
+Uma matriz de confusão é uma ferramenta usada para avaliar o desempenho de um classificador ao verificar quantos exemplos foram categorizados corretamente em suas classes \cite{manning2008information}.
+
+Conforme ilustrada   pela Figura 1, a tabela é composta pelos seguintes elementos:
+
+\begin{itemize}
+    \item Verdadeiro Positivo (VP): um resultado previsto corretamente;
+    \item Verdadeiro Negativo (VN): um resultado negativo previsto corretamente;
+    \item Falso Positivo (FP): um resultado negativo previsto como positivo;
+    \item Falso Negativo (FN): um resultado positivo previsto como negativo.
+\end{itemize}
+
+\citeonline{rainio2024evaluation} definem que a partir da Matriz de confusão é possível obter outras métricas de desempenho comumente usadas para a classificação binária, sendo elas:
+
+A acurácia é definida pela seguinte equação:
+\begin{equation}
+    \text{Acurácia} = \frac{VP + VN}{VP + VN + FP + FN}
+\end{equation}
+
+A sensibilidade, por sua vez, é calculada como:
+\begin{equation}
+    \text{Sensibilidade} = \frac{VP}{VP + FN}
+\end{equation}
+
+A especificidade é dada por:
+\begin{equation}
+    \text{Especificidade} = \frac{VN}{VN + FP}
+\end{equation}
+
+A precisão é obtida através de:
+\begin{equation}
+    \text{Precisão} = \frac{VP}{VP + FP}
+\end{equation}
+
+Por fim, a F1-Score tem seu o valor avaliado por:
+\begin{equation}
+    \text{F1-Score} = \frac{2 \times \text{Precisão} \times \text{Sensibilidade}}{\text{Precisão} + \text{Sensibilidade}}
+\end{equation}
+
+\figuraABNT
+{Matriz de confusão}
+{matriz_confusao_refTeorico}
+{Imagens/referencial_teorico/matriz_confusao.png}
+{0.8\textwidth}
+{Adaptado de Fawcett (2006).}
+
+\subsection{Gráfico ROC}
+O gráfico de Características de Operação do Receptor \textit{(ROC - Receiver Operating Characteristcs)} consiste em uma técnica usada para visualizar, organizar e selecionar classificadores com base em seu desempenho \cite{fawcett2006roc}.
+
+A visualização é exibida a partir de gráficos bidimensionais em que o eixo X representa a taxa de falsos positivos e o eixo Y a sensibilidade, apresentando compensações relativas entre benefícios e custos \cite{fawcett2006roc}.
+
+\subsubsection{Curva ROC e Área Sob a Curva}
+A curva ROC é construída a partir dos pares de valores da taxa de verdadeiros positivos e da taxa de falsos positivos obtidos conforme a variância do limiar de decisão, mostrando como a taxa de acertos sobre os exemplos positivos varia em relação à taxa de erros sobre os exemplos negativos \cite{bradley1997roc}. 
+A partir dessa bcurva, é possível calcular a área sob a curva (AUC — do inglês \textit{Area Under the Curve}),
+um valor escalar que representa o desempenho esperado do modelo \cite{bradley1997roc, fawcett2006roc}.
+
+\citeonline{fawcett2006roc} ressalta que essa métrica possui uma propriedade estatística importante, na qual ela é equivalente à probabilidade de que uma instância positiva
+receba uma classificação superior à de uma instância negativa, quando ambas são escolhidas aleatoriamente.
+
+\subsubsection{Curva \textit{Precision-Recall}}
+A curva ROC pode apresentar uma visão enviesada do desempenho do modelo em conjunto de dados desbalanceados. Isso ocorre porque a taxa de falsos positivos é calculada em relação ao número total de exemplos negativos. Assim, um aumento
+significativo do número de falsos positivos pode resultar em uma pequena variação em sua taxa. Com isso, a precisão se mostra uma métrica mais informativa, pois considera a proporção de previsões positivas corretas, refletindo o efeito do elevado número de falsos positivos sobre o desempenho do classificador \cite{davis2006precision}.
+
+Assim, é utilizada a curva \textit{Precision-Recall}, onde o eixo X representa a sensibilidade e o eixo Y representa a precisão. Essa curva tende a fornecer uma avaliação mais adequada do desempenho de algoritmos em bases desbalanceadas.
+De forma análoga, a área sob a curva é denominada PR-AUC \cite{davis2006precision}
+
+\section{Descoberta do conhecimento em Bancos de Dados}
+Conforme \citeonline{fayyad1996kdd}, a Descoberta do Conhecimento em Bancos de Dados (KDD - do inglês \textit{Knowledge Discovery in Databases}) é o processo de identificar padrões válidos, inovadores, compreensíveis
+e possivelmente úteis a partir de dados. 
+Esse processo iterativo é dividido nas etapas
+de entendimento e seleção dos dados, limpeza e pré-processamento, transformação, mineração de dados e interpretação dos resultados. 
+A Figura 2 mostra as etapas que compõem o processo e suas relações ao longo do ciclo de descoberta do
+conhecimento.
+
+\figuraABNT
+{Etapas do KDD}
+{kdd_etapas}
+{Imagens/referencial_teorico/kdd_etapas.png}
+{0.8\textwidth}
+{Fayyad, Piatetsky-Shapiro e Smyth (1996).}
+
+Conforme detalham \citeonline{fayyad1996kdd}, cada uma das etapas representadas na Figura 2 cumpre uma função específica dentro do processo de descoberta do conhecimento:
+
+\begin{itemize}
+    \item \textbf{Seleção}: consiste na definição do subconjunto de dados-alvo (\textit{target data}) sobre o qual a descoberta será realizada, a partir da escolha das variáveis e amostras relevantes ao problema investigado dentro da base original.
+    \item \textbf{Pré-processamento}: compreende as operações voltadas à limpeza dos dados selecionados, como o tratamento de valores ausentes, a remoção de ruídos e inconsistências e a padronização de formatos, originando os dados pré-processados (\textit{preprocessed data}).
+    \item \textbf{Transformação}: refere-se aos métodos de redução e projeção dos dados, por meio dos quais se busca reduzir a dimensionalidade do conjunto e identificar representações mais adequadas, gerando os dados transformados (\textit{transformed data}) que serão utilizados na etapa seguinte.
+    \item \textbf{Mineração de dados}: etapa central do processo, na qual algoritmos de análise são aplicados à busca de padrões (\textit{patterns}), assumindo formas representacionais como regras de classificação, árvores de decisão ou agrupamentos.
+    \item \textbf{Interpretação/Avaliação}: consiste na análise dos padrões extraídos, com o objetivo de identificar aqueles válidos, compreensíveis e úteis, podendo haver retorno a etapas anteriores para refinamento, até a obtenção do conhecimento (\textit{knowledge}) desejado sobre o fenômeno estudado. 
+\end{itemize}
+
+\section{Mineração de Dados}
+\citeonline{camilo2009mineracao} explicam que a Mineração de Dados é caracterizada como uma área multidisciplinar, cujas principais áreas de atuação são a Estatística, Aprendizado de Máquina e Banco de Dados.
+
+Sob a perspectiva de Aprendizado de Máquina, \citeonline{fayyad1996kdd} classificam a Mineração de Dados como uma etapa no processo de KDD que consiste na aplicação de algoritmos de análise e descoberta de dados que produzem novos padrões sobre os dados.
+
+\subsection{Mineração de dados educacionais}
+A crescente digitalização e o armazenamento de registros em larga escala pelos sistemas de ensino e órgãos governamentais impulsionaram o surgimento de uma subárea específica dentro da Ciência de Dados: a Mineração de Dados Educacionais (EDM – do inglês \textit{Educational Data Mining}). Conforme conceituam \citeonline{baker2011}, a EDM caracteriza-se como "uma área recente de pesquisa que tem como principal objetivo o desenvolvimento de métodos para explorar conjuntos de dados coletados em ambientes educacionais".
+
+Diferenciando-se da mineração de dados aplicada a setores puramente comerciais ou financeiros, a EDM lida com a complexidade inerente aos processos de ensino e aprendizagem, possuindo um forte compromisso com o impacto social e a melhoria da qualidade educacional. Sob essa ótica, \citeyear{baker2011} destacam que o tratamento de grandes repositórios institucionais demanda técnicas capazes de extrair padrões e correlações que muitas vezes permanecem ocultos em análises estatísticas descritivas tradicionais.
+
+Dentre as principais categorias de aplicação da EDM, a predição destaca-se como uma ferramenta estratégica fundamental. De acordo com \citeonline{baker2011}, os modelos preditivos em educação são desenvolvidos com o propósito de inferir um aspecto do comportamento ou desempenho do estudante a partir de uma combinação de atributos preditores. No escopo deste trabalho, as técnicas de EDM são empregadas precisamente sob essa premissa: cruzar variáveis relacionadas à educação, socioeconômicas e de suporte pedagógico das escolas para antecipar o perfil de risco de abandono escolar dos alunos.
+
+Assim, a Mineração de Dados Educacionais deixa de ser apenas uma abordagem computacional abstrata e passa a atuar como um instrumento de apoio à gestão pública, oferecendo subsídios para que gestores e instituições possam formular intervenções preventivas direcionadas, promovendo a equidade e mitigando
+os ciclos históricos de exclusão escolar.
+
+\section{Educação e Evasão Escolar}
+\subsection{Panorama atual e o papel do INEP}
+De acordo com o Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira \cite{inep2025nota34}, o abandono escolar é caracterizado pela ausência completa do estudante nas instituições de ensino a partir de um determinado período após o início do ano letivo de sua matrícula. Enquanto a evasão escolar é entendida como a inexistência de quaisquer registros de matrícula desse aluno ao longo do ano seguinte após o abandono.
+
+Nesse contexto, \citeonline{ferreira2020evasao} argumentam que esse fenômeno não deve ser compreendido como um problema individualizado do estudante, mas como uma questão social mais ampla, uma vez que suas causas podem ser inferidas tanto
+por motivos internos quanto externos ao ambiente escolar.
+
+Corroborando essa perspectiva, \citeonline{dore2014evasao} afirmam que a evasão escolar constitui um fenômeno complexo e multifatorial, resultante não apenas de aspectos individuais, mas também de fatores sociais, econômicos e institucionais
+que influenciam a permanência dos estudantes no sistema educacional.
+
+\subsection{Causas da evasão}
+Como um fenômeno multifatorial, o desligamento precoce do estudante da rede de ensino é moldado por uma convergência de vulnerabilidades que os estudos dividem entre fatores externos e internos à instituição escolar. A revisão conduzida por \citeonline{gubbels2019} fortalece essa premissa a partir da síntese de dezenas de estudos sobre os preditores do abandono e da evasão escolar, demonstrando que o problema é impulsionado por um acúmulo de fatores de risco interconectados divididos em domínios familiares, escolares e de relações que o estudante possui. 
+
+No âmbito dos fatores externos, as restrições de renda e as pressões do mercado exercem papel preponderante na exclusão dos jovens, em especial na faixa etária crítica de 15 a 17 anos. De acordo com os dados apresentados por Neri (2015), a necessidade de trabalhar ou de procurar emprego responde por 27,1\% das justificativas para o abandono escolar no Brasil. Essa atração predatória exercida pelo mercado é intensificada em cenários de instabilidade econômica familiar. Choques transitórios de renda, como o desemprego dos familiares responsáveis, frequentemente forçam o adolescente a assumir responsabilidades financeiras imediatas para mitigar a perda orçamentária do lar, preterindo sua formação de longo prazo.
+
+Ainda sob a perspectiva externa, a configuração familiar e a carência de formação educacional também operam como determinantes do fracasso escolar. Conforme destaca \citeonline{queiroz2006evasao}, a probabilidade de avanço e permanência escolar do jovem está diretamente correlacionada ao nível de instrução dos pais, com especial destaque para a escolaridade materna; quanto maior o tempo de estudo da mãe, maior tende a ser o rendimento e a longevidade acadêmica da criança. Além disso, \citeonline{gubbels2019} reforçam que problemas familiares como baixos níveis de suporte parental  apresentam efeitos significativos sobre a interrupção dos estudos. Paralelamente, fatores como a gravidez na adolescência e a necessidade de dedicação aos afazeres domésticos introduzem barreiras na vida dos estudantes, inviabilizando a conciliação com as rotinas e horários escolares.
+
+Por outro lado, os fatores internos (intraescolares) evidenciam a corresponsabilidade do sistema educacional no processo de exclusão, demonstrando que a instituição exerce um papel ativo na repulsão dos estudantes. De acordo com os dados macrossociais apresentados por \citeonline{neri2009motivos}, a falta de atratividade da escola desponta como a causa mais expressiva de abandono, respondendo isoladamente por 40,3\% das ocorrências na faixa etária de 15 a 17 anos. Esse desinteresse intrínseco reflete o descompasso entre currículos engessados e a realidade da juventude contemporânea. Conforme corroboram \citeonline{batista2009evasao} e \citeonline{queiroz2006evasao}, a rigidez na transmissão dos conteúdos gera no corpo discente o sentimento de que o conhecimento científico proposto em sala de aula carece de utilidade prática e não responde aos desafios concretos e aos anseios de sua vida cotidiana.
+
+Adicionalmente, defasagens crônicas acumuladas em séries anteriores manifestam-se na forma de severas dificuldades de aprendizagem, com destaque para a proficiência em leitura, interpretação de texto e matemática. Conforme apontam \citeonline{gubbels2019}, o histórico de retenção escolar (repetência), a presença de dificuldades de aprendizagem e o baixo desempenho acadêmico constituem os três principais fatores de risco com forte impacto preditivo sobre a evasão. Desse modo, \citeonline{batista2009evasao} e \citeonline{queiroz2006evasao}, apontam que ao enfrentar barreiras cognitivas e não receber o suporte pedagógico adequado, o estudante vivencia repetências sucessivas e o agravamento da distorção idade-série, o que pode culminar no abandono escolar como uma estratégia para esquivar-se da estigmatização e do sentimento de inferioridade no ambiente de aula. Por fim, problemas estruturais de oferta também respondem de forma direta pela repulsão institucional dos alunos.
+
+\subsection{Consequências da evasão}
+As ramificações decorrentes da interrupção da trajetória escolar estendem-se muito além do prejuízo individual do estudante, desencadeando severos impactos de ordem econômica e social que afetam o desenvolvimento sustentável do país. Em nível macroeconômico, a evasão atua como um limitador direto da acumulação de capital humano e da produtividade nacional. Sob a ótica de \citeonline{becker1964}, a interrupção precoce dos estudos bloqueia a formação de habilidades e conhecimentos técnicos fundamentais que expandem a capacidade produtiva de uma nação ao longo do ciclo de vida dos seus indivíduos. Desse modo, conforme sintetizam \citeonline{ferreira2020evasao}, uma população caracterizada por baixos índices de escolarização restringe drasticamente a capacidade de inovação e o crescimento do Produto Interno Bruto (PIB) a longo prazo.
+
+Para o Estado, o fenômeno gera um elevado custo fiscal indireto e um profundo retrocesso distributivo. Conforme evidenciam os dados analíticos do Centro de Políticas Sociais da FGV coordenados por \citeonline{neri2009motivos}, a evasão restringe a renda do trabalho na fase adulta, uma vez que as hierarquias salariais estão diretamente indexadas aos anos de estudo concluídos. Dessa forma, \citeonline{neri2009motivos} constata que essa contração na massa salarial qualificada diminui sensivelmente o potencial de arrecadação tributária do setor público. Paralelamente, dados do relatório conjunto da \citeonline{frm2020consequencias} apontam que o jovem que evade do Ensino Médio custa caro ao Estado, pois a vulnerabilidade social gerada pelo abandono eleva a dependência e os gastos governamentais com programas de assistência social, sistemas previdenciários e segurança pública. Infere-se, portanto, que mitigar a evasão por meio de inteligência preditiva é uma estratégia eficiente para conter essas consequências.

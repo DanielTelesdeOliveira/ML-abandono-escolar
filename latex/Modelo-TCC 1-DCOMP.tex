@@ -1,0 +1,108 @@
+\documentclass[english,brazil,bsc]{dcomp-abntex2}
+
+\usepackage{lipsum}
+\usepackage[linesnumbered]{algorithm2e}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+
+\newcommand{\figuraABNT}[5]{% 
+\begin{figure}[H] 
+    \centering 
+    \caption{#1} 
+    \label{fig:#2} 
+    \vspace{0.3cm} 
+    \includegraphics[width=#4]{#3} 
+    \vspace{0.2cm} 
+    \begin{minipage}{#4} 
+    \footnotesize Fonte: #5 
+    \end{minipage} 
+\end{figure} }
+
+\captionsetup[table]{
+    justification=centering,
+    singlelinecheck=false
+}
+
+\newcommand{\fonteTabela}[1]{%
+\begin{flushleft}
+\footnotesize Fonte: #1
+\end{flushleft}
+}
+
+\makeindex
+
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing
+
+\pretextual
+
+\titulo{PREDIÇÃO DE ABANDONO ESCOLAR NO ENSINO PÚBLICO COM TÉCNICAS DE APRENDIZADO DE MÁQUINA} 
+
+\autor{\small \uppercase{Daniel Teles de Oliveira} \\ 
+       \small \uppercase{João Victor Torres Soares} \\ 
+       \small \uppercase{Patrick Affi Peixoto Barreira}}
+       
+\orientador{Flavio Morgado}
+\curso{Ciência da Computação}
+       
+\orientador{Flavio Morgado}
+\curso{Ciência da Computação}
+
+
+\instituicao{Pontifícia Universidade Católica de São Paulo -- PUC-SP}
+
+\inserirInformacoesPDF
+
+\imprimirfolhaderosto*
+
+%\include{Pre_Textual/Dedicatoria}
+%\include{Pre_Textual/Agradecimentos}
+\include{Pre_Textual/Epigrafe}
+\include{Pre_Textual/Resumo}
+\include{Pre_Textual/Abstract}
+
+
+\mostrarlistadeILUSTRACOES
+%\mostrarlistadeQUADROS
+\mostrarlistadeTABELAS
+%\mostrarlistadeCODIGOS
+%\mostrarlistadeALGORITMOS
+ 
+\include{Pre_Textual/Abreviaturas}
+%\include{Pre_Textual/Simbolos}
+    
+\mostrarSUMARIO
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ELEMENTOS TEXTUAIS\textbf{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\textual
+\include{Conteudo/01_Introducao}
+\include{Conteudo/02_Referencial_Teorico}
+\include{Conteudo/03_Metodos}
+\include{Conteudo/04_Resultados_Discussoes}
+\include{Conteudo/05_Desenvolvimento}
+%\include{Conteudo/06_Consideracoes_Finais}
+
+\phantompart
+\bibliography{Bibliografia}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ELEMENTOS PÓS-TEXTUAIS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\postextual
+
+\renewcommand{\chapnumfont}{\chaptitlefont}
+\renewcommand{\afterchapternum}{}
+%\include{Pos_Textual/Apendices}
+%\include{Pos_Textual/Anexos}
+
+\end{document}

@@ -1,0 +1,1054 @@
+\chapter{Metodos}
+
+Esta seção descreve os procedimentos de coleta, filtragem, engenharia de
+atributos e pré-processamento aplicados para viabilizar o treinamento dos modelos de Aprendizado de Máquina. Dessa maneira, a metodologia deste trabalho adota uma
+abordagem quantitativa e preditiva.
+
+\section{CRISP-DM}
+O CRISP-DM (\textit{Cross-Industry Standard Process for Data Mining}) é uma
+metodologia utilizada em projetos de Mineração de Dados, que estrutura o ciclo de vida do processo em seis etapas: entendimento do negócio, entendimento dos dados, preparação dos dados, modelagem, avaliação e implementação \cite{shearer2000crispdm}.
+
+Como apontam \citeonline{chapman2000crispdm}, a sequência dessas etapas não é rígida,
+avançando e retornando entre as fases conforme o necessário, permitindo
+refinamentos contínuos à medida que novos conhecimentos são obtidos ao longo do
+desenvolvimento. 
+
+Assim, essa metodologia acrescenta ao processo de KDD as etapas de entendimento do negócio e implementação dos resultados. A Figura~\ref{fig:crispdm_etapas}, apresenta as etapas e suas interações ao longo do ciclo de um projeto de mineração de dados.
+
+\figuraABNT {Etapas do CRISP-DM} 
+{crispdm_etapas} 
+{Imagens/metodologia/crispdm_etapas.png} 
+{0.6\textwidth} 
+{Shearer (2000).}
+
+Para \citeonline{shearer2000crispdm}, as etapas da metodologia podem ser explicadas na seguinte maneira:
+
+\begin{itemize}
+    \item Entendimento do negócio: focado na compreensão dos objetivos e requisitos do projeto sob a perspectiva do problema de negócio, o adaptando para um problema de mineração de dados e um plano para atingir as metas estabelecidas.
+    \item Entendimento dos dados: focado na coleta dos dados, investigação das características da população, identificação de problemas de qualidade, exploração das informações disponíveis e obtenção de percepções iniciais sobre o fenômeno estudado.
+    \item Preparação dos dados: focado em construir o conjunto de dados final a ser utilizado na modelagem, abrangendo processos de seleção, limpeza, transformação, integração e formatação de dados.
+    \item Modelagem: focado na seleção de técnicas de mineração de dados, elaboração de estratégias de testes, construção dos modelos e avaliação prévia de seu desempenho.
+    \item Avaliação: focado na análise dos resultados obtidos, verificando se os objetivos definidos foram cumpridos, revisão do processo e definição dos próximos passos do projeto.
+    \item Implantação: focado na disponibilização e utilização dos resultados obtidos, com elaboração de relatórios, apresentação do conhecimento gerado, planejamento da implementação da solução e definição de estratégias para monitoramento e manutenção
+\end{itemize}
+
+\section{CRISP-ML}
+\citeonline{studer2021crispmlq} contestam que o CRISP-DM não aborda adequadamente aplicações que envolvem predições ao longo do tempo, além de não fornecer critérios específicos para processos de Garantia da Qualidade (QA - do inglês \textit{Quality Assurance}), aspectos fundamentais para o desenvolvimento e a manutenção de sistemas de Aprendizado de Máquina.
+
+Nesse contexto, os autores sugerem uma adaptação ao CRISP-DM composta pelas seguintes etapas: entendimento dos negócios e dos dados, preparação dos dados, modelagem, avaliação, implementação e manutenção. A inclusão da fase de manutenção amplia o escopo da metodologia, incorporando atividades relacionadas ao monitoramento e à evolução contínua dos modelos de Aprendizado de Máquina após sua implantação. A Figura ~\ref{fig:crispml_etapas} apresenta as etapas que constituem o processo e o fluxo entre elas ao longo do ciclo de um projeto de Aprendizado de Máquina.
+
+\figuraABNT
+{Etapas do CRISP-ML}
+{crispml_etapas}
+{Imagens/metodologia/crispml_etapas.png}
+{0.8\textwidth}
+{Adaptado de Visengeriyeva et al. ([s.d.]).}
+
+Para \citeonline{studer2021crispmlq}, as etapas de processo podem ser explicadas da seguinte maneira:
+\begin{itemize}
+    \item Entendimento do negócio e dos dados: fase dedicada à definição do escopo da aplicação de aprendizado de máquina, à tradução dos objetivos de negócios em objetivos de aprendizado de máquina, à definição de critérios de sucesso, análise da viabilidade do projeto, coleta e verificação da qualidade de dados;
+    \item Preparação dos dados: focado na construção do conjunto de dados utilizado na modelagem, com seleção de atributos e registros relevantes, tratamento de ruídos e de valores ausentes, balanceamento de classes conforme o necessário, engenharia de atributos, geração de novos dados e padronização dos dados;
+    \item Modelagem: consiste na seleção de algoritmos adequados ao problema, definição das métricas de qualidade do modelo, treinamento e garantia de reprodutibilidade;
+    \item Avaliação: destinada à validação do desempenho do modelo em dados não utilizados no treinamento, análise de robustez, interpretabilidade e comparação dos resultados obtidos com os critérios de sucesso definidos;
+    \item Implantação: dedicado para a disponibilização do modelo para uso em ambiente real, avaliação diante as condições de produção, verificação de aceitação dos usuários, definição da infraestrutura necessária e a mitigação de riscos associados a erros imprevistos;
+    \item Monitoramento e manutenção: focado no acompanhamento do desempenho do modelo ao longo do tempo, identificando degradações causadas pela mudança dos dados ou no ambiente, com atualização e reavaliação do modelo para garantir sua eficácia periodicamente.
+\end{itemize}
+
+\section{Coleta de Dados}
+Para o desenvolvimento do modelo preditivo, foram utilizados os microdados do Sistema de Avaliação da Educação Básica (SAEB) referentes ao ano de 2023, disponibilizados publicamente pelo Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP), por meio do seu portal de dados abertos. Dentre as tabelas disponíveis, o foco deste trabalho recaiu sobre a tabela com dados somente de estudantes do terceiro e quarto ano do Ensino Médio, que reúne informações das respostas ao questionário socioeconômico e às provas de Língua Portuguesa e Matemática, cujo escopo refere-se à região do estado de São Paulo e às instituições de ensino público.
+
+A diferenciação entre as modalidades ocorre, porque, o ensino tradicional diferencia-se do ensino técnico por não apresentar conteúdos profissionalizantes, podendo possuir outros padrões de perfis estudantis.
+
+A base de dados obtida é composta por registros de autorrelatos dos alunos referentes às questões do questionário. Na base original, as alternativas de resposta são representadas pelos códigos alfanuméricos “A”, “B”, “C”, “D”, “E”, e “F”, correspondentes às opções descritas nos instrumentos de coleta. Adicionalmente, os códigos “*” e “.” são utilizados para indicar, respectivamente, valores nulos e respostas em branco.
+
+\section{Engenharia de Atributos}
+
+
+
+\subsection{Variáveis selecionadas}
+As variáveis preditoras foram selecionadas com base na relevância teórica apontada pela literatura sobre fatores de risco à evasão escolar \cite{neri2009motivos,baker2011}, abrangendo quatro dimensões: suporte familiar, engajamento escolar, uso do tempo e trajetória e acesso. O mapeamento completo
+das variáveis utilizadas no dataset, bem como suas respectivas nomenclaturas e tipo de dado, encontra-se estruturado na Tabela ~\ref{tab:variaveis_modelo}.
+
+\begin{table}[H] 
+\centering 
+\caption{Variáveis do modelo} \label{tab:variaveis_modelo} 
+
+\begin{threeparttable} 
+\begin{tabular}{l l c} 
+\toprule 
+\textbf{Variável} & \textbf{Nome} & \textbf{Tipo} \\ \midrule TX\_RESP\_Q01 & Gênero do estudante & Texto (1) 
+\\ TX\_RESP\_Q02 & Idade do estudante & Texto (1) \\ TX\_RESP\_Q08 & Escolaridade da mãe & Texto (1) \\ TX\_RESP\_Q09 & Escolaridade do pai & Texto (1) \\ TX\_RESP\_Q10c & Incentivo aos estudos dos pais & Texto (1) \\ TX\_RESP\_Q10e & Incentivo à presença dos pais & Texto (1) \\ TX\_RESP\_Q19 & Reprovação & Texto (1) \\ TX\_RESP\_Q20 & Abandono escolar & Texto (1) \\ TX\_RESP\_Q23i & Incentivo ao estudo dos professores & Texto (1) \\ TX\_RESP\_Q21e & Tempo de lazer do aluno & Texto (1) \\ TX\_RESP\_Q21d & Tempo de trabalho fora de casa & Texto (1) \\ TX\_RESP\_Q21c & Tempo de trabalho em casa & Texto (1) \\ TX\_RESP\_Q21a & Tempo de estudo fora da escola & Texto (1) \\ TX\_RESP\_Q23a & Interesse pelo que foi ensinado & Texto (1) \\ TX\_RESP\_Q23b & Aluno se sente motivado pelo ensino & Texto (1) \\ TX\_RESP\_Q17 & Idade de ingresso na escola & Texto (1) \\ TX\_RESP\_Q14 & Tempo de percurso & Texto (1) \\ ID\_SERIE & Ano escolar & Inteiro (2) \\ NU\_TIPO\_NIVEL\_INSE & Indicador de nível socioeconômico & Inteiro (1) \\ \bottomrule \end{tabular} \fonteTabela{Autoria própria (2026).} \end{threeparttable} \end{table}
+
+\subsection{Variável-alvo}
+A variável-alvo do modelo, relativa ao abandono, foi derivada da questão 20 do questionário do aluno, com o enunciado "Alguma vez você abandonou a escola deixando de frequentá-la até o final do ano escolar?". As opções de resposta correspondem a “Nunca ", "Sim, uma vez" e "Sim, duas vezes ou mais", codificadas originalmente como “A”, “B” e “C”, respectivamente.
+
+\subsection{Descrição das variáveis do modelo}
+As variáveis listadas na Tabela ~\ref{tab:variaveis_modelo} foram selecionadas com base na literatura sobre evasão escolar. A seguir, apresenta-se a justificativa para a inclusão de cada uma:
+
+\begin{itemize}
+    \item \verb|TX_RESP_Q01| – Gênero do estudante: Identifica o sexo do aluno. Estudos indicam diferenças de risco de evasão entre gêneros, especialmente associadas ao trabalho precoce e responsabilidades domésticas.
+    \item \verb|TX_RESP_Q02| – Idade do estudante: Registra a faixa etária do aluno. Alunos mais velhos para a série cursada tendem a apresentar maior risco de abandono.
+    \item \verb|TX_RESP_Q08| – Escolaridade da mãe: Nível de instrução da mãe ou responsável feminina. Quanto menor a escolaridade dos pais, menor tende a ser o suporte e as expectativas educacionais em casa.
+    \item \verb|TX_RESP_Q09| – Escolaridade do pai: Nível de instrução do pai ou responsável masculino. Complementa a variável anterior na avaliação do capital cultural familiar.
+    \item \verb|TX_RESP_Q10c| – Incentivo estudos dos pais: Frequência com que os pais incentivam o aluno a estudar. O envolvimento familiar é fator protetivo reconhecido contra a evasão.
+    \item \verb|TX_RESP_Q10e| – Incentivo presença dos pais: Frequência com que os pais incentivam o aluno a comparecer às aulas. Reflete o grau de acompanhamento ativo da vida escolar pelo responsável.
+    \item \verb|TX_RESP_Q19| – Reprovação: Indica se o aluno já foi reprovado e quantas vezes. É um dos preditores mais robustos de risco de abandono escolar na literatura.
+    \item \verb|TX_RESP_Q20| – Abandono escolar: Variável-alvo. Registra se o aluno já abandonou a escola antes do final do ano letivo.
+    \item \verb|TX_RESP_Q23i| – Incentivo estudo dos professores: Percepção do aluno sobre o quanto seus professores o motivam a continuar estudando. Baixo engajamento docente está associado ao desinteresse e abandono.
+    \item \verb|TX_RESP_Q21e| – Tempo de lazer do aluno: Tempo dedicado a atividades de lazer fora da escola. Auxilia na compreensão da distribuição do tempo extraescolar do aluno.
+    \item \verb|TX_RESP_Q21d| – Tempo de trabalho fora de casa: Tempo dedicado a trabalho remunerado ou não fora do domicílio. A inserção precoce no mercado de trabalho é um dos principais fatores de risco à evasão.
+    \item \verb|TX_RESP_Q21c| – Tempo de trabalho em casa: Tempo dedicado a afazeres domésticos. A sobrecarga com tarefas do lar, especialmente entre meninas, impacta diretamente a permanência escolar.
+    \item \verb|TX_RESP_Q21a| – Tempo de estudo fora da escola: Tempo dedicado a estudos e lições de casa fora do ambiente escolar. Reflete o engajamento acadêmico do aluno além da sala de aula.
+    \item \verb|TX_RESP_Q23a| – Interesse pelo que foi ensinado: Grau de interesse do aluno pelo conteúdo escolar. Baixo interesse é indicativo de desvinculação com a escola e risco de abandono.
+    \item \verb|TX_RESP_Q23b| – Aluno se sente motivado pelo ensino: Motivação do aluno para aplicar o que foi ensinado no dia a dia. Complementa a variável anterior na avaliação do engajamento escolar.
+    \item \verb|TX_RESP_Q17| – Idade de ingresso na escola: Idade com que o aluno entrou na escola. Ingressos tardios podem indicar atrasos na trajetória escolar associados a maior risco de evasão.
+    \item \verb|TX_RESP_Q14| – Tempo de percurso: Tempo de deslocamento até a escola. Distâncias longas representam barreira de acesso, especialmente em regiões de maior vulnerabilidade.
+    \item \verb|ID_SERIE| – Ano escolar: Identifica a série do Ensino Médio cursada pelo aluno, permitindo analisar em qual etapa o risco de abandono é mais concentrado.
+    \item \verb|NU_TIPO_NIVEL_INSE| – Indicador de nível socioeconômico: Classifica o aluno em um dos oito níveis socioeconômicos calculados pelo INEP, sintetizando as condições materiais do estudante em uma única variável ordinal comparável nacionalmente.
+\end{itemize}
+
+\section{Pré-processamento}
+Após a coleta e mapeamento das variáveis, foi observado o desbalanceamento entre as classes da variável-alvo e a quantidade de dados ausentes. Foi constatada a porcentagem de 43,2\% de registros que não contém informações da variável-alvo. Considerando o conjunto de dados rotulados, 54,5\% nunca evadiu, 2\% evadiram uma única vez e 0,3\% evadiram pelo menos duas vezes, evidenciando desbalanceamento.
+
+Após essa investigação, foi realizado o pré-processamento, com o objetivo de garantir a qualidade e a adequação da base para o treinamento dos modelos de classificação. Todas as etapas foram implementadas na linguagem \verb|Python|, com o auxílio das bibliotecas \verb|Pandas| e \verb|Scikit-learn|.
+
+Inicialmente, procedeu-se à análise de valores ausentes: as respostas codificadas como nulo (*) ou branco (.) no dicionário do SAEB foram tratadas como dados faltantes e convertidas para o padrão NaN.
+
+Em seguida, as variáveis foram codificadas de acordo com sua natureza: variáveis categóricas e variáveis numéricas. Para os atributos de caráter nominal, nos quais não existe ordenação entre as categorias, como variáveis de ambiente e perfil do estudante (ex.: \verb|IN_PUBLICA|, sexo do aluno ou raça/cor), aplicou-se a técnica de \textit{One-Hot Encoding} (codificação binária), gerando subcolunas indicadoras para cada classe existente. Para os atributos de natureza ordinal, que apresentam uma hierarquia ou progressão lógica bem definida, como a faixa etária tratada do estudante (\verb|Idade_Numérica|) ou o nível de escolaridade dos pais, utilizou-se \textit{Ordinal Encoding}, mapeando as variáveis textuais para uma escala numérica sequencial que preserva a relação de grandeza e ordenação das respostas originais do questionário.
+
+Posteriormente, as variáveis com percentual de valores ausentes superior a 50\% e não classificadas como essenciais para o treinamento do modelo foram descartadas. Para as demais, aplicou-se imputação baseada em medidas de tendência central, utilizando a moda para variáveis categóricas e a mediana para as numéricas. Essa estratégia é respaldada por \citeonline{hair2009analise} e \citeonline{kuhn2013applied}, que apontam a abordagem como adequada para a mitigação do impacto de dados omissos sem introduzir vieses artificiais em distribuições marcadamente assimétricas ou de natureza qualitativa.
+
+Após o tratamento do conjunto, foi aplicada a técnica de balanceamento \textit{Synthetic Minority Over-sampling Technique} (SMOTE), pois esta abordagem pode melhorar o desempenho de técnicas de aprendizado de máquina em cenários de desbalanceamento de classes \cite{rattan2021analyzing}.
+
+
+\subsection{Tratamento de dados ausentes}
+Para \citeonline{emmanuel2021missing}, o tratamento de valores ausentes na base de dados é essencial no cenário de Aprendizado de Máquina, pois eles podem resultar na degradação do desempenho dos modelos, produzindo resultados enviesados e/ou imprecisos por causa da diferença entre valores ausentes e completos. Porém, de acordo com eles, é possível mitigar esses efeitos, com o uso de técnicas, como exclusão de instâncias ou inserção por valores potenciais ou estimados.
+
+Com isso, ao investigar o conjunto de dados da análise, é possível observar duas categorias que são consideradas como valores ausentes: valores mapeados com a resposta Branco, referentes a respostas não marcadas pelo estudante no momento da aplicação, e a resposta Nula, referentes a respostas rasuradas, inválidas ou com múltiplas marcações. Tais valores, foram tratados como dados faltantes e convertidas para o valor \textit{Not a Number} (NaN) em Python.
+
+\subsection{Densidade de registros ausentes}
+A Figura ~\ref{fig:valores_ausentes} apresenta o percentual de dados ausentes no conjunto de dados das variáveis selecionadas para o treinamento do modelo. A análise mostra que elas possuem um grau de ausência semelhante uma das outras, com todas elas tendo pelo menos 40\% de valores faltantes.
+
+\figuraABNT
+{Percentual de valores ausentes por variável selecionada}
+{valores_ausentes}
+{Imagens/referencial_teorico/Valores_Ausentes.png}
+{0.8\textwidth}
+{Autoria Própria (2026)}
+
+As variáveis referentes a categoria de ensino e ao nível socioeconômico possuem percentual de ausência pois são valores preenchidos pelo INEP, sendo calculados ou trazidos de outra fonte de dados de seu domínio, respectivamente.
+
+A Figura ~\ref{fig:qtd_variaveis_ausentes} mostra a quantidade de registros por sua quantidade de variáveis ausentes. Nela, é desconsiderada os valores preenchidos pelo INEP, contabilizando somente as variáveis que os alunos responderam no questionário. Percebe-se que, além dos registros com todas as variáveis selecionadas preenchidas, há também uma concentração de registros sem as respostas delas, totalizando 216.359 registros.
+Esse fator pode ser explicado pela ausência do estudante no momento de aplicação do questionário ou por perdas ocorridas durante o processo de coleta e disponibilização dos dados. Observa-se, ainda que, um destaque para os registros com apenas uma variável ausente, totalizando 23.894 amostras, e para os registros com oito variáveis ausentes, totalizando 11.977 amostras.
+
+\figuraABNT
+{Registros por quantidade de variáveis ausentes}
+{qtd_variaveis_ausentes}
+{Imagens/referencial_teorico/variaveis_ausentes.png}
+{0.8\textwidth}
+{Autoria Própria (2026)}
+
+Na próxima seção, são apresentados os mecanismos de ausências de dados propostos por \citeonline{little2019missing}. Os autores destacam que a escolha e adequação das técnicas utilizadas para o tratamento de valores ausentes dependem das hipóteses adotadas em relação ao mecanismo que originou essa ausência.
+
+\subsection{Critérios de exclusão}
+Foram excluídos da base de dados os registros que atenderam a pelo menos um dos seguintes critérios:
+\begin{itemize}
+    \item Registros com nove ou mais variáveis ausentes, devido à incompleta falta de informações, o que poderia comprometer a qualidade das análises e dos modelos desenvolvidos;
+    \item Registros sem preenchimento da variável-alvo, uma vez que a ausência da variável de interesse impossibilita sua utilização em tarefas de classificação supervisionada
+\end{itemize}
+
+\subsection{Mecanismos de dados ausentes}
+Segundo \citeonline{lee2019machine}, existem três mecanismos que descrevem a ocorrência de dados ausentes, que se diferenciam de acordo com as pressuposições
+relacionadas à probabilidade de ausência dos valores:
+ \begin{enumerate}
+     \item Ausência Completamente Aleatória (MCAR — do inglês \textit{Missing Completly at Random}): a probabilidade de um valor estar ausente não depende nem dos valores observados nem dos valores ausentes;
+     \item Ausência ao Acaso (MAR — do inglês \textit{Missing at Random}): a probabilidade de um valor estar ausente pode depender dos valores observados, mas não dos próprios valores ausentes;
+     \item Ausência não Aleatória (MNAR — do inglês \textit{Missing Not at Random}): a probabilidade de um valor estar ausente depende dos próprios valores não observados, mesmo considerado os observados.
+ \end{enumerate}
+
+ \subsection{Investigação dos mecanismos de ausência}
+ \citeonline{rubin1976missing} formaliza esses mecanismos através de indicadores de ausência, assim, para investigar a associação entre dados ausentes e dados observados, cria-se, a partir do conjunto de dados, uma matriz de indicadores de ausência, que separa a base em duas partes: $X_o$, para os dados observados, e $X_m$, para os dados ausentes. Esses indicadores são usados no trabalho somente para a avaliação das hipóteses dos dados ausentes, não sendo incluídos como preditoras do modelo.
+
+ Dessa forma, para cada caso, foi definido um valor binário de resposta para representar a presença ou não da observação:
+ \begin{equation} 
+     R = 
+     \begin{cases} 0, 
+     & \text{se } X \text{ estiver presente} \\ 
+     1, & \text{se } X \text{ estiver ausente} 
+     \end{cases} 
+ \end{equation}
+
+ Após isso, foi analisado se existem associações entre as variáveis que possam justificar a ausência. De acordo com \citeonline{little1988mcar}, é possível verificar a hipótese de MCAR através da significância que pode ser observada entre os indicadores de ausência e as variáveis observadas. Com isso, o uso de ferramentas estatísticas pode ser usado para a análise, e diante da natureza categórica da base obtida, optou-se pelo teste do qui-quadrado e regressão logística, para verificar a significância, e V de Cramér como medida auxiliar para investigar a força associativa.
+
+ Reconhece-se a limitação desses testes, pois, de acordo com \citeonline{little1988mcar}, ao realizar múltiplos testes de associação variável a variável, surgem problemas de comparações múltiplas, já que as estatísticas resultantes tendem a ser correlacionadas entre si. Além disso, por questões de escopo, serão usadas apenas a variável-alvo e algumas variáveis com maior peso na predição para a análise, o que, embora reduza a amostra da investigação, também ameniza o problema de comparações múltiplas apontado por \citeonline{little1988mcar}, ao restringir o número de testes realizados. Portanto, essa escolha limita a análise completa das hipóteses no conjunto. Além disso, não só a investigação de MNAR não é retratada, dada a profundidade requerida e o objetivo do trabalho, mas também o \textit{Little’s MCAR Test}, não é utilizado devido à natureza do conjunto de dados.
+
+ \subsubsection{Teste do Qui-Quadrado e V de Cramér}
+ Segundo \citeonline{fisher1922chi2}, o teste do qui-quadrado de independência, aplicado a tabelas de contingência, permite avaliar a significância estatística da associação entre variáveis. Com base nesse princípio, \citeonline{little1988mcar} discute a utilização tanto do teste do qui-quadrado de independência, considerando suas limitações, quanto do \textit{Little's MCAR Test} para investigar hipóteses relacionadas aos mecanismos de ausência de dados por meio dos indicadores de ausência. Dessa forma, ambos os testes possibilitam identificar associações estatisticamente significativas entre os indicadores de ausência e as variáveis observadas. No entanto, seus resultados não permitem confirmar de forma conclusiva o mecanismo de ausência subjacente aos dados, servindo apenas como evidência para sua investigação.
+
+ Devido à natureza categórica das variáveis do conjunto de dados, que não possuem as condições quantitativas e de normalidade multivariada exigidas pelo \textit{Little’s MCAR Test}, decidiu-se utilizar o teste do qui-quadrado de independência. Ele pressupõe a hipótese nula, em que se admite não haver associações entre as variáveis observadas, e a hipótese alternativa, que admite que há associação entre as variáveis.
+ 
+Essas hipóteses podem ser analisadas através do nível de significância, uma probabilidade estabelecida para avaliar as hipóteses. Assim, o nível de significância define o critério para decidir se a associação observada é estatisticamente significativa, de acordo com os valores \verb|p| (\verb|p-values|) resultantes.
+
+Caso os valores de \verb|p| sejam superiores ao nível de significância adotado, a hipótese nula não é rejeitada. Entretanto, sua validade também não pode ser confirmada, uma vez que não há evidências estatísticas suficientes para indicar a existência de associação entre as variáveis analisadas. Em contrapartida, quando os valores de \verb|p| são inferiores ao nível de significância, a hipótese nula é rejeitada. Segundo \citeonline{little2019missing}, esse resultado evidencia uma associação entre as variáveis, sendo incompatível com a hipótese MCAR e consistente com a hipótese MAR, sem, contudo, permitir o descarte da hipótese MNAR. 
+
+Para a avaliação da significância estatística, foi adotado o nível de significância de 5\% ($\alpha = 0,05$), conforme a recomendação de \citeonline{fisher1922chi2}. Complementarmente à análise de significância, utilizou-se o coeficiente V de Cramér, proposto por \citeonline{cramer1999mathematical}, para mensurar a força da associação entre variáveis categóricas por meio da normalização da estatística do teste qui-quadrado em função do tamanho da amostra e dos graus de liberdade. Posteriormente, \citeonline{cohen2013power} estabeleceu limiares interpretativos condicionados aos graus de liberdade do teste, permitindo classificar a magnitude da associação como pequena, média ou grande.Os intervalos adotados neste estudo são apresentados na Tabela~\ref{tab:limiares_cramer}
+
+\begin{table}[H] 
+\centering \caption{Relação entre V de Cramér e graus de liberdade}
+\label{tab:limiares_cramer} 
+
+\begin{threeparttable}
+\begin{tabular}{cccc} 
+\toprule 
+\textbf{Grau de Liberdade} & \textbf{Pequena} & \textbf{Média} & \textbf{Grande} \\ 
+\midrule 1 & $0.10 < V < 0.30$ & $0.30 < V < 0.50$ & $V \geq 0.50$ \\
+2 & $0.07 < V < 0.21$ & $0.21 < V < 0.35$ & $V \geq 0.35$ \\ 
+3 & $0.06 < V < 0.17$ & $0.17 < V < 0.29$ & $V \geq 0.29$ \\ 
+\bottomrule 
+\end{tabular} \fonteTabela{Autoria própria (2026).} \end{threeparttable} 
+\end{table}
+
+A seção a seguir apresenta os resultados obtidos do teste do qui-quadrado com base do indicador da variável alvo e variáveis com maior relação.
+
+\paragraph{Resultado do teste do Qui-Quadrado}
+Para avaliar os mecanismos de ausência no conjunto de dados obtido, foi feito apenas um teste do Qui-Quadrado. Como variável de ausência, optou-se pela utilização do indicador de ausência da variável-alvo. A seleção das variáveis observadas foi feita com base nos valores da Informação Mútua e V de Cramér, calculado com os valores das variáveis originais, priorizando aqueles que apresentam mais associação com a variável-alvo e evitando a seleção de variáveis conceitualmente semelhantes entre si.
+
+Reconhece-se que a realização de um único teste do Qui-Quadrado é uma limitação da análise. Essa abordagem possibilita investigar apenas a associação entre a ausência da variável-alvo e as demais variáveis observadas, mas não permite verificar se os mecanismos de ausência são semelhantes para todas as variáveis que possuem valores faltantes. Uma análise mais abrangente, realizada para cada variável, através de indicadores de ausência e da aplicação de testes individualizados permitiria identificar possíveis diferenças nos mecanismos associados aos valores faltantes.
+
+A figura~\ref{fig:v_cramer_variaveis} e ~\ref{fig:informacao_mutua} apresentam, respectivamente, os valores de V de Cramér e da Informação Mútua.
+
+\figuraABNT 
+{Coeficiente V de Cramér entre a variável-alvo e as variáveis preditoras} 
+{v_cramer_variaveis} 
+{Imagens/metodologia/V_Cramer.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+\figuraABNT {Informação Mútua entre a variável-alvo e as variáveis preditoras} 
+{informacao_mutua} {Imagens/metodologia/InformacaoMutua.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+Conforme apresentado na Tabela~\ref{tab:quiquadrado_ausencia}, todas as variáveis analisadas, com exceção de Motivação nos estudos, apresentaram valores de p inferiores ao nível de significância adotado ($\alpha = 0,05$), indicando evidências de associação entre os indicadores de ausência e as variáveis observadas.
+
+\begin{table}[H] 
+    \centering 
+    \caption{Resultados do teste qui-quadrado para investigação dos mecanismos de ausência} \label{tab:quiquadrado_ausencia} 
+    
+    \begin{threeparttable} 
+            \begin{tabular}{lccc} 
+            \toprule 
+            \textbf{Variável} & \textbf{Qui-Quadrado} & \textbf{Valor de P} & \textbf{Grau de Liberdade} \\
+            \midrule
+            Reprovação & 53,044405 & 3,0308e-12 & 2 \\
+            Idade Ingressante & 61,799761 & 2,4247e-13 & 3 \\
+            Estudo fora da escola & 32,796277 & 3,556e-07 & 3 \\
+            Tempo de Lazer & 33,097160 & 3,072e-07 & 3 \\
+            Gênero & 153,663390 & 4,2896e-34 & 2 \\
+            Motivação nos estudos & 4,927587 & 0,1771770021 & 3 \\
+            \bottomrule 
+            \end{tabular}
+            
+        \fonteTabela{Autoria própria (2026).} \end{threeparttable} 
+
+\end{table}
+
+\section{Regressão Logística}
+Segundo \citeonline{carpenter2021missing}, é possível explorar as hipóteses de dados ausentes com a regressão logística ao utilizar o indicador de ausência como variável dependente e as variáveis observadas como preditoras, o que pode fornecer informações úteis sobre as causas e os preditores da ausência.  
+
+Além disso, os autores ressaltam que essa análise auxilia na investigação das hipóteses de MCAR e MAR, pois a associação da ausência com variáveis observadas constitui evidência contra MCAR e compatível com MAR. Contudo, ela não confirma nenhum dos mecanismos nem distingue MAR de MNAR, visto que a dependência da ausência em relação aos próprios valores não observados não pode ser verificada a partir dos dados.  
+
+Assim, optou-se por analisar os valores-p e a razão de chances (OR — do inglês \textit{Odds Ratio}) com intervalos de confiança de 95\%, para avaliar, respectivamente, a significância e a força e a direção da associação entre o indicador de ausência e as variáveis preditoras. 
+
+Como critério para analisar a significância, estabeleceu-se um limiar para valores de P de 0,05, sendo os resultados menores que esse valor interpretados como indício de significância, o que equivale a considerar significativas as associações cujo intervalo de confiança de 95\% para a OR não inclui o valor 1. 
+
+De acordo com \citeonline{chen2010odds}, conforme a razão de chances se afasta de 1, seja aumentando ou diminuindo, mais forte é a associação. Portanto, valores de OR maiores que 1 foram interpretados como indício de maior chance de ausência e valores menores que 1 como indício de menor chance, em relação à categoria de referência. Além disso, com base em \citeonline{hosmer2013logistic}, a força da associação foi avaliada pela distância multiplicativa de OR em relação a 1. 
+
+A seção a seguir apresenta os resultados obtidos com a regressão logística para avaliar os mecanismos de ausência de algumas das variáveis, partindo do indicador de ausência e variáveis com maior relação.
+
+
+\subsection{Resultados da Regressão Logística}
+Para analisar os mecanismos de ausência no conjunto de dados, foi calculada a regressão logística para algumas das variáveis com maior associação com a variável-alvo, com base nos estudos da literatura e nos valores obtidos com V de Cramér e Informação Mútua. Com isso estabelecido, foram selecionadas as variáveis: \verb|Reprovação|, \verb|Idade que entrou na Escola| , \verb|Tempo de Estudos fora da Escola| e \verb|Tempo para Lazer|.
+
+Para cada uma delas, observou-se quais variáveis possuem maior relação com a que foi selecionada com os valores de V de Cramér e Informação Mútua. 
+
+ Foi optado por não escolher a variável-alvo nessa análise por causa do seu uso no teste do Qui-Quadrado e para abranger outras variáveis que ainda não foram investigadas. Além disso, ela não foi escolhida como preditora para regressão por ser uma variável a não ser imputada, assim, evitando o enviesamento\textbf{} com valores faltantes.  
+
+\subsubsection{Reprovação}
+Para identificar as variáveis preditoras da regressão do indicador de ausência de Reprovação, investigou-se a sua associação com as demais variáveis através de V de Cramér e Informação Mútua. 
+
+Conforme as figuras ~\ref{fig:v_cramer_regressao} e ~\ref{fig:informacao_mutua_regressao} mostram a seguir, a Idade Ingressante, Tempo de Estudos fora da Escola e Escolaridade da Mãe mostraram-se candidatas a preditoras, pelos valores observados.
+
+\figuraABNT 
+{V de Cramér} 
+{v_cramer_regressao} 
+{Imagens/referencial_teorico/v_cramer_regressao.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+\figuraABNT 
+{Informação Mútua} 
+{informacao_mutua_regressao} 
+{Imagens/referencial_teorico/v_cramer_regressao.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+A Tabela \ref{tab:regressao_ausencia} apresenta os principais resultados obtidos por meio da Regressão Logística, considerando as variáveis preditoras selecionadas. Para melhor adequação ao espaço disponível na tabela, o nome da variável Tempo de Estudos Fora da Escola foi abreviado para Estudo Fora da Escola.
+
+\begin{table}[H] 
+    \centering 
+    \caption{Resultados da regressão logística para investigação dos mecanismos de ausência} \label{tab:regressao_ausencia} 
+    
+    \begin{threeparttable} 
+        \begin{tabular}{llccc} 
+            \toprule 
+            \textbf{Variável} & \textbf{Categoria} & \textbf{Coeficiente} & \textbf{Valor de P} & \textbf{OR} \\
+            \midrule
+            Estudo Fora da Escola & Mais de 2 horas & 0,230714 & 0,061368 & 1,259499 \\
+            Estudo Fora da Escola & Não uso meu tempo & 0,315052 & 0,000189 & 1,370330 \\
+            Idade Ingressante & 6 ou 7 anos & 0,173939 & 0,029231 & 1,189984 \\
+            Idade Ingressante & 8 anos ou mais & 0,649058 & 0,000156 & 1,913737 \\
+            Tempo para Lazer & Menos de 1 hora & 0,200162 & 0,041697 & 1,221601 \\
+            Tempo para Lazer & Não uso meu tempo & 0,615901 & 0,000002 & 1,851324 \\
+            Escolaridade da Mãe & Ensino Médio Completo & -0,189703 & 0,040640 & 0,827204 \\
+            Escolaridade da Mãe & Não sabe & 0,261320 & 0,014955 & 1,298643 \\
+            \bottomrule 
+        \end{tabular}
+            
+        \fonteTabela{Autoria própria (2026).} 
+    \end{threeparttable} 
+\end{table}
+
+As categorias de referência das variáveis de referência foram escolhidas de acordo com a ordem lexicográfica, com a seleção sendo:
+
+\begin{itemize}
+    \item Entre 1 e 2 horas para as variáveis Tempo de Estudos fora da Escola e Tempo para Lazer;
+    \item 3 anos ou menos para a variável Idade Ingressante;
+    \item Ensino Fundamental Completo para a variável Escolaridade da Mãe. 
+\end{itemize}
+
+Com base nos resultados, é possível perceber alguns indícios contra o mecanismo de MCAR, como as categorias de “Não uso meu tempo”, “8 anos ou mais”, “Menos de 1 hora” e “Não sabe” sendo menor que o limiar estabelecido em relação às categorias de referência das variáveis “Estudo Fora da Escola”, “Idade Ingressante”, “Tempo para Lazer”, “Escolaridade da Mãe”, respectivamente. Isso possibilita interpretar que existe uma significância estatística, de forma que a ausência não ocorra dessas variáveis não ocorra por coincidência. Além disso, tanto o coeficiente quanto o odds ratio, com valores como 0,649058 e 1,913737 na “categoria 8 anos ou mais” e 0,261320 e 1,298643 da categoria “Não sabe”, mostram a chance de maior ausência da variável Reprovação em relação à categoria de referência. Em contraste, os registros que relatam ter conhecimento da escolaridade da mãe com o ensino médio completo, apresenta uma menor chance de ausência em relação à categoria de referência, visto os valores -0,189703 e 0,827204 para coeficiente e odds ratio, respectivamente. Para a explicação desses valores, pode-se partir da hipótese, das características associadas ao fenômeno de abandono, como questões parentais e domésticas. 
+
+\subsubsection{Idade do Ingressante}
+Seguindo com a análise dos mecanismos de ausência, foi feita a investigação usando a idade ingressante na escola como indicador de ausência para avaliar a relação de ausência entre as variáveis com maior associação. Com isso, para selecionar as variáveis mais propensas a uma forte associação, observou-se o V de Cramér e a Informação Mútua entre os valores originais das variáveis nas Figuras ~\ref{fig:vCramer_IdadeEstudante} e ~\ref{fig:im_IdadeEstudante} a seguir. Pelos valores observados, Incentivo a estudar dos pais, Reprovação, Tempo de estudo fora da escola e Tempo para Lazer foram escolhidas para análise.
+
+\figuraABNT 
+{V de Crámer - Idade do ingressante} 
+{vCramer_IdadeEstudante} 
+{Imagens/referencial_teorico/vCramer_IdadeEstudante.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+A Tabela ~\ref{regressao_ausencia_2} apresenta os principais resultados obtidos por meio da Regressão Logística, considerando as variáveis preditoras selecionadas e a significância estatística pelo valor de P. Para melhor adequação ao espaço disponível na tabela, o nome da variável Incentivo a estudar dos pais foi abreviado para Incentivo a estudar e Tempo de Estudos Fora da Escola para Estudo Fora da Escola.
+
+As categorias de referência das variáveis de referência foram escolhidas de acordo com a ordem lexicográfica, com a seleção sendo:
+\begin{itemize}
+    \item Entre 1 e 2 horas para as variáveis Tempo de Estudos fora da Escola e Tempo para Lazer; 
+    \item Nunca em quando para Reprovação;
+    \item De vez em quando para Incentivo de estudo dos pais.
+\end{itemize}
+
+\begin{table}[H] 
+    \centering 
+    \caption{Resultados da regressão logística para investigação dos mecanismos de ausência} \label{regressao_ausencia_2} 
+    
+    \begin{threeparttable} 
+        \begin{tabular}{llccc} 
+            \toprule 
+            \textbf{Variável} & \textbf{Categoria} & \textbf{Coeficiente} & \textbf{Valor de P} & \textbf{OR} \\
+            \midrule
+            Incentivo a estudar & Nunca ou quase nunca & -0,1400764 & 0,2230821 & 0,8692918 \\
+            Incentivo a estudar & Sempre ou quase sempre & 0,0278373 & 0,6342136 & 1,0282283 \\
+            Reprovação & Duas vezes ou mais & 0,2297478 & 0,2079452 & 1,2582826 \\
+            Reprovação & Uma vez & 0,3559049 & 0,0000002 & 1,4274717 \\
+            Estudo fora da escola & Menos de 1 hora & -0,0271784 & 0,6350302 & 0,9731876 \\
+            Estudo fora da escola & Não uso meu tempo & 0,2187698 & 0,0007846 & 1,2445448 \\
+            Tempo para lazer & Menos de 1 hora & 0,1451796 & 0,0624474 & 1,1562472 \\
+            Tempo para lazer & Não uso meu tempo & 0,3225204 & 0,0055016 & 1,3806031 \\
+            \bottomrule 
+        \end{tabular}
+            
+        \fonteTabela{Autoria própria (2026).} 
+    \end{threeparttable} 
+\end{table}
+
+Partindo dos valores observados, percebe-se alguns valores de P que enfraquecem a hipótese de MCAR, por ser menor que o limiar estabelecido para a significância estatística, como, por exemplo, a categoria Uma vez da variável Reprovação, com o valor 0,0000002, e Não uso meu tempo para isso para as variáveis de Tempo para estudos fora da escola, com 0,0007846, e Tempo para lazer, com 0,0055016, em relação a categoria de referência. Ao observar as categorias Nunca ou quase nunca da variável Incentivo a estudar dos pais e Menos de 1 hora de Estudo fora da escola, percebe-se, pelo coeficiente e pelo odds ratio, que eles tem menores chances de estarem associados a ausência da variável referente a idade ingressante do estudante, apresentado os valores de -0.1400764 e 0.8692918, -0.0271784 e 0.9731876, se comparados à categoria de referência, enquanto outras mostram maiores chances, com destaque para a categoria Uma vez da variável Reprovação, com 0.3559049 e 1.4274717, respectivamente.
+
+\subsubsection{Tempo de Estudo fora da Escola}
+Progredindo com a investigação, para a ausência da variável do relato do tempo de estudo dedicado fora do ambiente escolar, considerou-se os valores de V de Cramér e Informação Mútua com as demais variáveis, mostradas na Figura ~\ref{fig:v_tempo} e ~\ref{fig:tempo_informacao_mutua}, para observar as associações e as informações fornecidas entre elas. Assim, foram escolhidas as variáveis Incentivo a estudar dos pais, Reprovação, Tempo de viagem até a escola e Tempo para lazer.
+
+\figuraABNT 
+{V de Crámer - Tempo de Estudo fora da Escola} 
+{v_tempo} 
+{Imagens/referencial_teorico/v_tempo.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+\figuraABNT 
+{Informação Mútua - Tempo de Estudo fora da Escola} 
+{tempo_informacao_mutua} 
+{Imagens/referencial_teorico/tempo_informacao_mutua.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+A tabela ~\ref{tab:regressao_ausencia_3} contém os principais resultados obtidos, selecionando aqueles que tiveram os valores de P mais próximos ao limiar determinado para a análise. Para adequar o conteúdo ao espaço disponível, a variável “Incentivo a estudar dos pais” foi abreviada para “Incentivo a estudar”. Além disso, a denominação “Tempo de viagem” foi substituída por “Tempo até a escola”, visando facilitar a compreensão dos resultados.
+
+As categorias de referência foram selecionadas com base na ordem lexicográfica entre elas, sendo definidas as seguintes:
+\begin{itemize}
+    \item De vez em quando para Incentivo a estudar dos pais;
+    \item Nunca para Reprovação
+    \item Entre 30 minutos e uma hora para Tempo de viagem;
+    \item Entre 1 e 2 horas para Tempo para lazer.
+\end{itemize}
+
+\begin{table}[H] 
+    \centering 
+    \caption{Resultados da regressão logística para investigação dos mecanismos de ausência} \label{tab:regressao_ausencia_3} 
+    
+    \begin{threeparttable} 
+        \begin{tabular}{llccc} 
+            \toprule 
+            \textbf{Variável} & \textbf{Categoria} & \textbf{Coeficiente} & \textbf{Valor de P} & \textbf{OR} \\
+            \midrule
+            Incentivo a estudar & Nunca ou quase nunca & 0,1521158 & 0,2832274 & 1,1642951 \\
+            Incentivo a estudar & Sempre ou quase sempre & -0,0701730 & 0,3815566 & 0,9322325 \\
+            Reprovação & Duas vezes ou mais & 0,4499555 & 0,0479152 & 1,5682424 \\
+            Reprovação & Uma vez & 0,2574569 & 0,0101394 & 1,2936360 \\
+            Tempo até a escola & Mais de 1 hora & 0,0951654 & 0,5389564 & 1,0998408 \\
+            Tempo até a escola & Menos de 30 minutos & -0,0342115 & 0,6518932 & 0,9663671 \\
+            Tempo para lazer & Menos de 1 hora & 0,2242552 & 0,0379006 & 1,2513903 \\
+            Tempo para lazer & Não uso meu tempo & 0,6655316 & 0,0000044 & 1,9455244 \\
+            \bottomrule 
+        \end{tabular}
+            
+        \fonteTabela{Autoria própria (2026).} 
+    \end{threeparttable} 
+\end{table}
+
+Complementando as análises anteriores, destaca-se alguns valores que contrapõem a hipótese de MCAR, como os valores de P, 0,0000044 e 0,0379006 das categorias “Não uso meu tempo” e “Menos de 1 hora” da variável “Tempo para lazer” bem como 0,0101394 da categoria “Uma vez” da variável “Reprovação”.
+
+Em relação às probabilidades de ausência, ressalta-se a categoria “Não uso meu tempo” da variável referente ao tempo de lazer, com o coeficiente 0,6655316 e \textit{odds ratio} 1,9455244, e a categoria “Duas vezes ou mais” da variável referente à reprovação, com o coeficiente 0,4499555 e \textit{odds ratio} 1,5682424, apresentando maiores chances de ausência da variável de relato do tempo de estudos dedicado a estudos fora da escola, se comparados com a categoria de referência. Também se enfatiza aquelas que apresentam menores probabilidades se comparadas à categoria de referência, sendo a categoria “Sempre ou quase sempre” da variável referente ao incentivo parental para estudar e “Menos de 30 minutos” referente ao tempo de viagem até a escola, com os respectivos coeficientes e odds ratios -0,0701730, 0,3815566, -0,0342115 e 0,6518932.
+
+\subsubsection{Tempo para Lazer}
+Por fim, a última variável a ser investigada para verificar os mecanismos de ausência é a de relato do tempo dedicado para o tempo de lazer.  Para analisar sua associação com as demais variáveis, verificou-se os valores do V de Cramér e Informação Mútua com as demais variáveis, apresentados na Figura ~\ref{fig:v_lazer} e ~\ref{fig:i_lazer}. Com isso, selecionou-se as seguintes variáveis: Gênero, Reprovação, Tempo de estudos fora da escola e Tempo de viagem. 
+
+\figuraABNT 
+{V de Crámer - Tempo para Lazer} 
+{i_lazer} 
+{Imagens/referencial_teorico/i_lazer.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+\figuraABNT 
+{V de Crámer - Tempo para Lazer} 
+{v_lazer} 
+{Imagens/referencial_teorico/v_lazer.png} 
+{0.8\textwidth} 
+{Autoria própria (2026).}
+
+A tabela \ref{tab:regressao_ausencia_4} mostra os principais valores obtidos, considerando os valores de P menores ou próximos ao limiar definido, apontando para uma maior significância estatística. Para melhor adequação ao espaço disponível na tabela, a variável “Tempo de estudos fora da escola” foi abreviado para “Estudo fora da escola”. Bem como, a variável “Tempo de viagem” foi renomeada para “Tempo até a escola”, visando facilitar a compreensão dos resultados.
+
+As categorias de referência foram escolhidas de acordo com a ordem lexicográfica, assim, foram escolhidas as seguintes:
+
+\begin{itemize}
+    \item Feminino para Gênero;
+    \item Nunca para Reprovação;
+    \item Entre 1 e 2 horas para Tempo de estudos fora da escola;
+    \item Entre 30 minutos e uma hora para Tempo de viagem.
+\end{itemize}
+
+\begin{table}[H] 
+    \centering 
+    \caption{Resultados da regressão logística para investigação dos mecanismos de ausência} \label{tab:regressao_ausencia_4} 
+    
+    \begin{threeparttable} 
+        \begin{tabular}{llccc} 
+            \toprule 
+            \textbf{Variável} & \textbf{Categoria} & \textbf{Coeficiente} & \textbf{Valor de P} & \textbf{OR} \\
+            \midrule
+            Estudo fora da escola & Mais de 2 horas & 0,6500792 & 0,0000003 & 1,9156925 \\
+            Estudo fora da escola & Não uso meu tempo & 0,7228826 & 0,0000003 & 2,0603639 \\
+            Gênero & Masculino & 0,2656860 & 0,0000003 & 1,3043254 \\
+            Gênero & Não quero declarar & 0,3397692 & 0,0859627 & 1,4046233 \\
+            Reprovação & Duas vezes ou mais & 0,7453749 & 0,0000005 & 2,1072312 \\
+            Reprovação & Uma vez & 0,6452492 & 0,0000001 & 1,9064621 \\
+            Tempo até a escola & Mais de uma hora & 0,5630532 & 0,0000001 & 1,7560259 \\
+            Tempo até a escola & Menos de 30 minutos & 0,0756218 & 0,2113794 & 1,0785546 \\
+            \bottomrule 
+        \end{tabular}
+            
+        \fonteTabela{Autoria própria (2026).} 
+    \end{threeparttable} 
+\end{table}
+
+Acrescentando a análise, observa-se que diversas categorias apresentam valores de P estatisticamente significativos em comparação com suas respectivas categorias de referência, mostrando evidências contrárias à hipótese de MCAR. Esse resultado indica a existência de associações estatisticamente significativas com a ausência da variável “Tempo para lazer” no conjunto de dados. Destacam-se os valores 0,0000003 para as categorias “Mais de 2 horas” e “Não uso meu tempo”, da variável “Tempo de estudos fora da escola”, e para a categoria “Masculino”, da variável “Gênero”. Além disso, foram observados valores 0,0000001 para a categoria “Uma vez”, da variável “Reprovação”, e para a categoria “Mais de uma hora”, da variável “Tempo até a escola”.
+
+Em relação à probabilidade de ausência, todas as categorias mencionadas apresentam aumentos em comparação com suas respectivas categorias de referência, conforme indicado pelos coeficientes positivos e pelas odds ratios superiores a 1. Entre os resultados, destacam-se as categorias “Mais de 2 horas” e “Não uso meu tempo”, da variável “Tempo de estudos fora da escola”, cujos coeficientes são 0,6500792 e 0,7228826, e cujas respectivas razões de chances são 1,9156925 e 2,0603639. Da mesma forma, as categorias “Duas vezes ou mais” e “Uma vez”, da variável “Reprovação”, apresentam coeficientes de 0,7453749 e 0,6452492, com \textit{odds ratios} de 2,1072312 e 1,9064621, respectivamente.
+
+\section{Conclusão sobre a investigação}
+Embora a investigação não permita determinar os mecanismos de ausência presentes no conjunto de dados, os resultados obtidos fornecem indícios contrários à hipótese MCAR para as variáveis investigadas. Entretanto, não foi possível distinguir entre os mecanismos MAR e MNAR, de modo que ambos permanecem possíveis. Diante da limitação de não realizar a investigação de MNAR, adotou-se MAR como hipótese de trabalho para orientar os métodos de imputação das variáveis investigadas, sem pressupor que esse mecanismo tenha sido comprovado. Para as variáveis cujo mecanismo de ausência não foi investigado, este permaneceu indeterminado, uma vez que a ausência de testes não permite estabelecer a hipótese MCAR. Dessa forma, o tratamento dessas variáveis foi conduzido conforme os procedimentos de imputação adotados no trabalho, reconhecendo-se a incerteza quanto aos mecanismos que originaram seus valores ausentes.
+
+\subsection{Métodos de tratamento}
+Diante dos impactos que os valores ausentes podem causar no desempenho de modelos de Aprendizado de Máquina, diversas estratégias podem ser empregadas para mitigar esses efeitos. Nesse cenário, \citeonline{little2019missing}destacam que a validade das inferências depende do mecanismo que originou as ausências. Assim, a escolha do método deve levar em conta tanto esse mecanismo quanto as características dos dados. Nas seções a seguir, apresentam-se algumas das principais estratégias, discutindo sua adequação a cada mecanismo.
+
+\subsubsection{Eliminação}
+Nessa abordagem, os registros que apresentam valores ausentes são descartados da análise, o que a torna um dos métodos mais simples de aplicar. Contudo, \citeonline{little2019missing} apontam que ela pode introduzir viés, principalmente quando os dados não são MCAR. Entre as variações dessa abordagem, destacam-se a Exclusão por Lista e a Exclusão por Pares.
+
+\subsubsection{Exclusão por Lista}
+A Exclusão por Lista, descrita por \citeonline{allison2009missing}, remove todo registro que possua dado ausente em qualquer variável, não introduzindo viés quando os dados estão direcionados para o mecanismo MCAR. Por outro lado, quando a proporção de registros incompletos é elevada, ele pode descartar grande quantidade de informação útil, reduzindo o tamanho da amostra, o poder estatístico e a precisão das estimativas.
+
+\subsubsection{Exclusão por Pares}
+Segundo \citeonline{allison2009missing}, a Exclusão por Pares utiliza, em cada cálculo estatístico, apenas os registros com valores observados nas variáveis envolvidas. Entretanto, como cada cálculo usa um subconjunto diferente de registros, os resultados podem ser inconsistentes entre si e, quando os dados são MAR, enviesados.
+
+\subsubsection{Imputação}
+A imputação consiste em substituir valores ausentes por valores, podendo exigir procedimentos mais complexos do que a exclusão de registros. De acordo com \citeonline{little2019missing}, sob a hipótese de MAR, as relações entre as variáveis observadas podem ser utilizadas para estimar os valores ausentes. Entra as formas de realizar essa técnica, destacam-se a imputação simples e a imputação múltipla.
+
+\paragraph{Imputação simples}
+Para \citeonline{donders2006gentle}, a imputação simples consiste em substituir cada valor ausente por um único valor, sorteado de uma distribuição estimada com as informações observadas. Sob MCAR e MAR, essa técnica produz estimativas não viesadas das associações investigadas. No entanto, como o conjunto completado é analisado como se todos os dados tivessem sido observados, a incerteza da imputação é ignorada e os erros-padrão são subestimados.
+
+\paragraph{Imputação múltipla}
+Segundo \citeonline{allison2009missing}, a imputação múltipla consiste em gerar vários conjuntos de dados, com valores imputados diferentes a partir das relações entre as variáveis e da incorporação de variação aleatória, analisar cada conjunto e combinar os resultados. \citeonline{donders2006gentle} acrescentam que o método incorpora a incerteza na estimação da distribuição dos valores ausentes. Assim, sob MCAR e MAR, produz estimativas não viesadas com erros-padrão corretos. Sob MNAR, nenhuma das técnicas funciona sem um modelo adequado para o mecanismo de ausência.
+
+Umas das formas de implementar esse método é utilizando a técnica \textit{Multivariate Imputation by Chained Equations (MICE)}, que, de acordo com \citeonline{allison2009missing}, é capaz de realizar a imputação de variáveis quantitativas e categóricas adequadamente.
+
+\subsection{Procedimentos Adotados para o Tratamento}
+Neste trabalho, para o tratamento dos valores ausentes, considerando os mecanismos de ausência investigados e a incerteza quanto aos mecanismos das demais variáveis, optou-se pela utilização de técnicas de exclusão e imputação.
+
+No contexto da exclusão, foram adotados dois critérios específicos, distintos da exclusão por lista em sentido estrito, que remove todos os registros que apresentam valores ausentes em qualquer uma das variáveis consideradas. O primeiro consistiu na exclusão por limiar, estabelecendo-se o limite de nove variáveis ausentes. Dessa forma, foram removidos os registros que apresentavam valores ausentes em nove ou mais variáveis. O segundo critério consistiu na exclusão de registros com ausência na variável-alvo, independentemente da quantidade de variáveis preditoras preenchidas.
+
+O primeiro critério teve como objetivo remover registros com muitas variáveis incompletas, reduzindo a necessidade de imputação de múltiplos valores em uma mesma observação. Essa decisão buscou limitar a dependência dos resultados em relação aos valores imputados, uma vez que a imputação de uma quantidade elevada de valores ausentes pode aumentar a incerteza associada aos dados reconstruídos, dependendo do mecanismo de ausência e do método empregado.
+
+O segundo critério correspondeu a uma decisão metodológica relacionada à natureza supervisionada do problema. A ausência da variável-alvo impede a utilização direta do registro no treinamento de modelos supervisionados, uma vez que não há um valor de referência disponível para orientar o ajuste do modelo. Da mesma forma, a avaliação direta das previsões em relação aos valores reais depende da disponibilidade dos valores observados da variável-alvo.
+
+No contexto da imputação, para as variáveis investigadas por meio de regressão logística, cujos resultados indicaram evidências contrárias à hipótese de MCAR e compatíveis com mecanismos de ausência aleatória MAR ou MNAR, optou-se pela imputação múltipla através da técnica MICE. Essa escolha teve como objetivo considerar a incerteza associada aos valores ausentes e reduzir o risco de viés nas estimativas, sob hipóteses adequadas para o mecanismo de ausência e para a especificação dos modelos de imputação. A escolha também se fundamentou na aplicabilidade do MICE a conjuntos de dados multivariados incompletos, conforme discutido por \citeonline{vanbuuren2011mice}.
+
+Para cada variável submetida à imputação múltipla, foram utilizadas como variáveis auxiliares aquelas selecionadas durante a investigação por regressão logística, com base nos critérios de V de Cramér e informação mútua.
+
+Para as demais variáveis, cujos mecanismos de ausência não foram investigados, optou-se pela imputação pela moda, considerando a incerteza quanto aos respectivos mecanismos de ausência. Esse procedimento permitiu preencher os valores ausentes com uma medida de tendência central adequada a variáveis categóricas, embora possa reduzir a variabilidade dos dados e alterar as relações entre as variáveis, introduzindo distorções nas análises subsequentes.
+
+\subsection{Codificação}
+A codificação de variáveis consiste na transformação de dados categóricos em representações numéricas adequadas ao processamento computacional. Nesse contexto, segundo \citeonline{bolikulov2024effective}, os algoritmos de inteligência artificial realizam operações matemáticas que exigem dados em formatos adequados com os métodos utilizados. Além disso, a literatura destaca o impacto na eficiência dos algoritmos, que podem resultar em saídas incorretas em casos de codificações inadequadas. Eles ainda ressaltam que não existem regras estabelecidas para aplicação dos métodos de codificação, porém, deve-se considerar os aspectos como a natureza dos dados, se são ordinais ou nominais, o número de valores distintos no campo de dados e o tempo de processamento e limitação da memória.
+
+Assim, a escolha da técnica de codificação é relevante, uma vez que a representação numérica atribuída às categorias pode influenciar o comportamento dos modelos e, consequentemente, seus resultados. Portanto, a codificação deve considerar as características das variáveis e os requisitos do algoritmo utilizado, a fim de evitar representações inadequadas que possam comprometer o desempenho do modelo.
+
+Com base nisso, inicialmente, analisou-se a natureza das categorias, a fim de classificar as variáveis como ordinais ou nominais. A tabela ~\ref{tab:classificacao_variaveis} apresenta os resultados da classificação.
+
+\begin{table}[H] 
+    \centering 
+    \caption{Classificação das variáveis qualitativas} \label{quad:classificacao_variaveis} 
+    
+    \begin{threeparttable} 
+        \begin{tabular}{lr} 
+            \toprule 
+            \multicolumn{1}{c}{\textbf{Variável}} & \multicolumn{1}{c}{\textbf{Classificação}} \\
+            \midrule
+            Gênero do estudante & Nominal \\
+            Idade do estudante & Ordinal \\
+            Escolaridade da mãe & Ordinal \\
+            Escolaridade do pai & Ordinal \\
+            Incentivo de estudo dos pais & Ordinal \\
+            Incentivo de presença dos pais & Ordinal \\
+            Reprovação & Ordinal \\
+            Abandono escolar & Ordinal \\
+            Incentivo estudo dos professores & Ordinal \\
+            Tempo de lazer do aluno & Ordinal \\
+            Tempo de trabalho fora de casa & Ordinal \\
+            Tempo de trabalho em casa & Ordinal \\
+            Tempo de estudo fora da escola & Ordinal \\
+            Interesse pelo que foi ensinado & Ordinal \\
+            Aluno se sente motivado pelo ensino & Ordinal \\
+            Idade de ingresso na escola & Ordinal \\
+            Tempo de percurso & Ordinal \\
+            \bottomrule 
+        \end{tabular}
+            
+        \fonteTabela{Autoria própria (2026).} 
+    \end{threeparttable} 
+\end{table}
+
+Após especificar a classificação de cada variável, foram selecionados os métodos de codificação mais adequados para a sua representação numérica. Esses métodos são apresentados na seção a seguir.
+
+\subsubsection{Métodos de Codificação}
+Considerando a natureza das variáveis e a necessidade de preservar suas características, foram selecionados três métodos de transformação: Ordinal \textit{Encoding}, \textit{One-Hot Encoding} e \textit{Binarization}. A aplicação de cada método foi definida de acordo com o tipo de variável e os objetivos da preparação dos dados.
+
+\paragraph{\textit{Ordinal Encoding}}
+O \textit{Ordinal Encoding} consiste na atribuição de valores numéricos às categorias 
+de uma variável, preservando a ordem existente entre elas. Esse método é adequado 
+para variáveis categóricas ordinais, cujas categorias apresentam uma relação 
+hierárquica ou uma sequência significativa. A atribuição dos valores deve considerar 
+a ordem semântica das categorias, de modo que valores numéricos maiores 
+representem categorias superiores na escala estabelecida. Para sua aplicação, é 
+necessário definir previamente a ordem das categorias, de modo que represente as 
+relações ordinais presentes nos dados originais.
+
+Com isso, a ordenação das categorias foi estabelecida com base nas 
+características e no contexto de cada variável, considerando as relações hierárquicas 
+ou sequenciais existentes entre seus valores. Para isso, as variáveis foram agrupadas 
+conforme a natureza da informação representada, adotando-se os seguintes critérios:
+
+\begin{itemize}
+    \item Variáveis relacionadas a eventos: as categorias foram ordenadas conforme 
+    a frequência de ocorrência do evento, partindo da não ocorrência até a 
+    recorrência de duas vezes ou mais.
+    \item Variáveis relacionadas ao tempo: as categorias foram ordenadas de acordo 
+    com a duração ou a quantidade de tempo representada, partindo da menor 
+    duração até a maior. 
+    \item Variáveis relacionadas às idades dos estudantes: as categorias foram 
+    ordenadas em ordem crescente de idade, partindo da menor idade até a 
+    maior. 
+    \item Variáveis relacionadas à escolaridade familiar: as categorias referentes aos 
+    níveis de escolaridade dos pais foram ordenadas conforme a progressão 
+    dos níveis de ensino, do menor para o maior grau de escolaridade. Destaca
+    se como limitação a presença da categoria “Não sei” nessas variáveis, uma 
+    vez que essa resposta expressa o desconhecimento do estudante sobre a 
+    informação, e não um nível de escolaridade propriamente dito. Neste 
+    trabalho, optou-se por atribuir a essa categoria o menor valor numérico da 
+    escala, embora ela não represente necessariamente o menor grau de 
+    escolaridade. Essa decisão pode introduzir uma relação ordinal artificial 
+    entre as categorias e, consequentemente, influenciar o desempenho do 
+    modelo. 
+    \item Variáveis relacionadas a opiniões e percepções individuais: as categorias 
+    foram ordenadas conforme o grau de concordância, partindo da 
+    discordância total até a concordância total. 
+    \item Variáveis relacionadas ao incentivo parental: as categorias foram 
+    ordenadas de acordo com os níveis de incentivo ou acompanhamento 
+    familiar representados nas respostas, respeitando a escala específica de 
+    cada variável. 
+\end{itemize}
+
+\paragraph{\textit{One-Hot Encoding}}
+O \textit{One-Hot Encoding} consiste na transformação de variáveis categóricas em 
+representações binárias, por meio da criação de uma nova coluna para cada categoria 
+distinta da variável original. Seguindo com isso, para uma variável com uma 
+determinada quantidade de categorias distintas, são geradas a mesma quantidade de 
+colunas correspondentes, cujos valores indicam a presença ou ausência de cada 
+categoria em uma determinada observação. A atribuição dos valores binários pode 
+ser representada pela seguinte expressão:
+
+\[
+c_{i,j} = 
+\begin{cases} 
+0, & b_i \neq a_j, \\
+1, & b_i = a_j 
+\end{cases}
+\]
+
+Em que $c_{i,j}$, representa o valor atribuído à observação em sua coluna $a_j$ 
+corresponde à categoria distinta da variável. Desta forma, cada observação recebe o 
+valor 1 na coluna correspondente à sua categoria e 0 nas demais. Além disso, essa 
+representação evita estabelecer uma ordenação entre as categorias. 
+
+Neste trabalho, ele foi aplicado somente à variável correspondente ao gênero 
+dos estudantes. 
+
+\paragraph{Binarization}
+O \textit{Binarization} consiste no processo de transformação de dados em dois 
+valores. Essa transformação pode ser realizada a partir de um limiar aplicado a 
+variáveis numéricas ou de uma condição definida para a classificação dos dados. No 
+primeiro caso, os valores são comparados com um limiar estabelecido, sendo 
+atribuídos a uma das duas classes conforme o resultado da comparação. No segundo, 
+as categorias originais são agrupadas em duas classes de acordo com um critério 
+definido. Assim, ela é adequada em situações em que a distinção entre dois valores 
+distintos é suficiente para o processamento pelo modelo.
+
+Neste trabalho, essa transformação foi aplicada somente na variável-alvo, de 
+modo que os registros que relataram nunca ter abandonado foram codificados com o 
+valor 0, enquanto aqueles que relataram terem abandonado uma vez ou duas vezes 
+ou mais foram agrupados e codificadas com o valor 1. Essa recodificação teve como 
+objetivo simplificar o problema, transformando em uma tarefa de classificação binária, 
+na qual se busca distinguir os estudantes que nunca abandonaram a escola daqueles 
+que relataram ter abandonado pelo menos uma vez.
+
+Como limitação, há a perda de informação causada pelo agrupamento das 
+categorias referentes aos estudantes que abandonaram a escola uma vez e duas 
+vezes ou mais. Essa simplificação impede distinguir diferentes frequências de 
+ocorrência do fenômeno, o que pode dificultar a identificação de padrões associados 
+à recorrência do abandono escolar. 
+
+\subsection{Tratamento da variável-alvo}
+Em relação à variável-alvo, para adequação ao problema de classificação 
+binária, as respostas foram agrupadas em duas classes, \verb|ABANDONO = 0|, 
+correspondente aos estudantes que declararam nunca ter abandonado a escola, e 
+\verb|ABANDONO = 1|, correspondente aos estudantes que declararam ter abandonado a 
+escola pelo menos uma vez.
+
+Os registros sem informações da variável-alvo foram descartados, uma vez que 
+não poderiam ser usados para treinamento nem para validação dos modelos. Dessa 
+forma, o conjunto empregado na modelagem foi composto exclusivamente por 
+observações com a variável-alvo definida.
+
+Após essa transformação, a variável-alvo passou a representar a ocorrência ou 
+não do evento do abandono escolar, caracterizando o problema como uma tarefa de 
+classificação binária. 
+
+\subsection{Balanceamento de classes}
+O desbalanceamento ocorre quando uma das classes da variável-alvo possui 
+significativamente mais registros que as demais, podendo levar o modelo a favorecer 
+a classe majoritária e apresentar resultados enganosos em métricas como a acurácia \cite{he2009learning}.
+
+Após a exclusão dos registros sem resposta válida, a base apresentou 307.132 
+estudantes. Destes, 294.686 (95,95\%) pertenciam à classe 0, correspondente aos 
+estudantes que nunca abandonaram a escola, enquanto 12.446 (4,05\%) pertenciam 
+à classe 1, formada pelos estudantes que abandonaram uma ou mais vezes. Essa 
+diferença, de aproximadamente 24 registros para 1, justificou a avaliação de técnicas 
+de balanceamento.
+
+\paragraph{\textit{Oversampling} e \textit{undersampling}}
+O \textit{oversampling} aumenta a participação da classe minoritária, seja pela 
+repetição de registros existentes, seja pela criação de exemplos sintéticos. Técnicas 
+da família \verb|SMOTE| utilizam observações vizinhas para gerar novos registros 
+(CHAWLA et al., 2002). Como as variáveis desta pesquisa foram tratadas como 
+categóricas, a variante adequada para avaliação foi o \verb|SMOTEN|.
+
+O \textit{undersampling} realiza o processo contrário, reduzindo a classe majoritária. 
+Embora diminua o custo computacional, pode causar perda de informações 
+relevantes. Nesta pesquisa, um balanceamento de 1:1 por \textit{undersampling} exigiria o 
+descarte de 282.240 registros da classe majoritária, razão pela qual essa alternativa 
+não foi aplicada. 
+
+Foram, portanto, priorizados métodos que preservassem os registros 
+disponíveis. As técnicas avaliadas e a justificativa da escolha final são apresentadas 
+na subseção seguinte.
+
+\paragraph{Técnicas avaliadas e estratégia selecionada}
+Para avaliar o efeito do balanceamento, foram comparadas quatro configurações com 
+a mesma base de origem, o mesmo pré-processamento e o algoritmo de Regressão 
+Logística: treinamento sem balanceamento, pesos de classe, \textit{Random Oversampling} 
+e SMOTEN. As técnicas de reamostragem foram aplicadas somente ao conjunto de 
+treinamento, preservando-se a distribuição original no conjunto de validação.
+
+O critério principal de comparação foi o F2 obtido após o ajuste do limiar de 
+classificação no conjunto de validação, pois essa métrica atribui maior peso à 
+revocação e, consequentemente, à identificação dos estudantes da classe minoritária. 
+A PR-AUC foi utilizada como medida complementar por ser apropriada à avaliação de 
+problemas com classes desbalanceadas.
+
+Na precisão apresentada, pesos de classe e Random Oversampling empataram no 
+maior F2, com 0,390, valor 0,003 superior ao treinamento sem balanceamento. 
+Embora este último tenha apresentado a maior PR-AUC e o menor tempo de 
+treinamento, os pesos de classe foram selecionados por atenderem ao critério 
+principal, exigirem menos tempo que os métodos de oversampling e não criarem nem 
+repetirem observações. O SMOTEN apresentou o menor F2, a menor PR-AUC e o 
+maior tempo de treinamento. Esses resultados se restringem à configuração avaliada 
+e não demonstram superioridade geral da ponderação de classes. 
+
+\section{Seleção de técnicas de treinamento de Aprendizado de máquina}
+Diante da disponibilidade de uma base de dados contendo uma variável-alvo 
+relacionada ao abandono escolar, optou-se pela utilização de técnicas de aprendizado 
+de máquina supervisionado, uma vez que essas abordagens permitem o treinamento 
+de modelos partindo de observações que possuem uma classe-alvo previamente 
+definida. A escolha condiz com o objetivo do trabalho, que consiste em identificar 
+padrões nas características dos alunos associados à ocorrência ou não do abandono 
+escolar. 
+
+Quanto a definição do problema como uma tarefa de classificação binária, essa 
+escolha decorre da natureza do problema investigado e da finalidade de distinguir dois 
+estados da variável-alvo: o acontecimento ou o não acontecimento do fenômeno. 
+Assim, o modelo busca estabelecer uma relação entre as características observadas 
+nos registros dos alunos e a classe correspondente do abandono, permitindo avaliar 
+a sua capacidade de diferenciar os alunos que apresentam o histórico de abandono 
+daqueles que apresentam. 
+
+Por fim, a seleção dos algoritmos para o treinamento do modelo foi realizada 
+com os seguintes critérios:
+
+\begin{itemize}
+    \item Adequação ao problema de classificação binária, considerando a 
+capacidade do algoritmo em estimar a probabilidade de ocorrência do 
+fenômeno e distinguir corretamente as classes de interesse; 
+        \item Interpretabilidade do modelo, priorizando técnicas que possibilitem a 
+    identificação e análise de variáveis mais relevantes para a predição, 
+    contribuindo para a compreensão dos fatores associados ao evento; 
+    \item Compatibilidade com as características dos dados da base, considerando 
+    aspectos como volume de dados, presença de variáveis categóricas, 
+    desbalanceamento de classes, potencializando o desempenho preditivo;
+    \item Evidências encontradas na literatura, considerando algoritmos usados em 
+    estudos relacionados à predição de abandono escolar e em problemas de 
+    classificação semelhantes, permitindo a comparação dos resultados 
+    obtidos com trabalhos anteriores. 
+\end{itemize}
+
+\subsection{Evidências na literatura}
+Diversos estudos têm investigado a aplicação de técnicas de Aprendizado de 
+Máquina na predição da evasão escolar. Na literatura, \citeonline{teodoro2020aplicacao} 
+analisaram o uso de algoritmos supervisionados para prever o risco de evasão em 
+instituições públicas de ensino superior, utilizando dados do INEP. Os autores avaliaram 
+modelos como Naive Bayes, k-Nearest Neighbors (k-NN), Árvores de Decisão e 
+Redes Neurais Multilayer Perceptron (MLP), constatando que o algoritmo \textit{Random 
+Forest} apresentou desempenho mais robusto entre os métodos analisados, 
+evidenciando a viabilidade de abordagens supervisionadas para lidar com a 
+complexidade dos dados.
+
+Do mesmo modo, \citeonline{barbosa2023} realizaram um estudo focado no 
+Instituto Federal de Pernambuco (IFPE), comparando os algoritmos XGBoost, 
+\textit{Random Forest }e Árvores de Decisão para a predição da evasão escolar. Os 
+resultados indicaram que o modelo XGBoost obteve desempenho superior em relação 
+aos demais métodos avaliados. 
+
+Além disso, \citeonline{pereira2025machine} investigaram estratégias voltadas à retenção 
+de estudantes em disciplinas de Matemática como forma de mitigar a evasão escolar 
+no Instituto Federal do Ceará (IFCE). Para isso, empregaram os algoritmos Regressão 
+Logística e Naive Bayes, verificando que a Regressão Logística apresentou os 
+melhores resultados na tarefa de predição. 
+
+Diante da presença de uma variável-alvo no conjunto de dados obtido, a 
+estratégia deste trabalho tem como foco o uso de técnicas de aprendizado 
+supervisionado. Como demonstrado nos estudos analisados, esse paradigma de 
+treinamento tem sido amplamente aplicado com sucesso na utilização de algoritmos 
+de Aprendizado de Máquina para a predição da evasão escolar sob diferentes 
+perspectivas e contextos educacionais.
+
+\subsection{Algoritmos Selecionados}
+\subsection{}{Regressão Logística}
+De acordo com \citeonline{james2013islr}, a regressão logística é um método 
+estatístico utilizado em problemas de classificação binária. O modelo estima a 
+probabilidade de uma observação pertencer a uma determinada classe a partir de uma 
+combinação linear de variáveis preditoras, transformada pela função logística. A 
+classificação é realizada através da definição de um limiar de probabilidade.  
+Neste trabalho, a regressão logística foi adotada como baseline por apresentar um 
+baixo custo computacional e alta interpretabilidade. Portanto, é usada como referência 
+para a avaliação comparativa do desempenho dos demais algoritmos estudados.
+
+\subsection{Florestas Aleatórias}
+O algoritmo de florestas aleatórias (\textit{Random Forest}) é um método de 
+aprendizado de máquina supervisionado baseado na técnica de agrupamento, que 
+combina as predições de múltiplas Árvores de Decisão para produzir um modelo 
+preditivo mais robusto e preciso.
+
+Conforme explicam \citeonline{izbicki2020aprendizado}, Árvores de Decisão individuais 
+tendem a sofrer alta variância e sobreajuste (\textit{overfitting}), memorizando ruídos dos 
+dados de treinamento e falhando ao generalizar novos padrões. Como forma de 
+amenizar este problema, o algoritmo constrói uma “floresta” de Árvores de Decisão 
+independentes e agrega os seus resultados.  
+
+A robustez preditiva do algoritmo Florestas Aleatórias pode ser formalizada através do seu 
+modelo estatístico. Segundo \citeonline{breiman2001random}, no contexto de classificação, a floresta atua como um agrupamento de classificadores em árvore $h(X, \theta_k)$, onde $X$ é o vetor de entrada e  $\theta_k$ são vetores aleatórios independentes e identicamente distribuídos. 
+
+A decisão da floresta baseia-se na Função de Margem (\textit{Margin Function}), que 
+mede o quanto o número médio de votos atribuídos à classe correta excede o maior 
+número médio de votos atribuído a qualquer classe incorreta. 
+
+A margem para um vetor de entrada $X$ e sua classe verdadeira $Y$ é expressa 
+matematicamente como: 
+
+\[
+m(X, Y) = P_\theta(h(X, \theta) = Y) - \max_{j \neq Y} P_\theta(h(X, \theta) = j)
+\]
+
+Onde $P_\theta$ representa a probabilidade em relação ao espaço da floresta e $j$ 
+representa as classes incorretas. De acordo com \citeonline{breiman2001random}, uma margem maior 
+indica que o classificador possui alta confiança na sua predição.
+
+O erro de generalização $(PE)^*$ da floresta é definido como a probabilidade de a 
+margem ser negativa, no caso em que a classe errada recebe mais votos que a 
+verdadeira, e é representado como: 
+
+\[
+PE^* = P_{X,Y}(mg(X,Y) < 0)
+\]
+
+
+Dessa forma, \citeonline{breiman2001random} demonstra que, pela Lei Forte dos Grandes 
+Números, à medida que o número de árvores aumenta, o erro de generalização 
+converge para um valor limite. Esse resultado explica por que Florestas Aleatórias não 
+apresentam sobreajuste simplesmente pelo aumento de número de árvores, 
+diferentemente do que pode ocorrer em uma árvore de decisão individual. 
+
+Adicionalmente, \citeonline{breiman2001random} demonstra que o desempenho da floresta está 
+relacionado a dois fatores fundamentais: a força dos classificadores individuais e a 
+correlação entre eles. De forma geral, florestas compostas por árvores mais fortes e 
+menos correlacionadas apresentam menores taxas de erro de generalização. 
+
+\subsection{Boosting}
+
+
+
+\section{Engenharia de Atributos}
+\subsection{Critérios de inclusão e exclusão}
+A seleção dos dados foi realizada com base nos seguintes critérios de inclusão:
+\begin{itemize}
+    \item Registros pertencentes à região do Estado de São Paulo;
+    \item Registros vinculados exclusivamente a instituições públicas de ensino;
+    \item Variáveis relacionadas aos fatores socioeconômicos, familiares, motivacionais
+e de lazer.
+\end{itemize}
+
+
+\subsection{Pré-processamento}
+
+
+Por se tratar de uma variável obtida por meio de autorrelato, existe a possibilidade de ocorrência de respostas imprecisas ou inconsistentes em relação ao histórico escolar real dos estudantes. Além disso, os dados foram coletados apenas de alunos que permaneciam matriculados e frequentando a escola no momento da aplicação do questionário incluindo aqueles que retornaram após um período de abandono. Dessa forma, a variável está sujeita a um viés de sobrevivência, uma vez que os estudantes que abandonaram a escola de forma definitiva não estão representados na amostra.
+
+Bem como, a questão não fornece informações sobre o momento em que o abandono ocorreu, impossibilitando estabelecer uma relação temporal entre as características do estudante e o evento.
+
+Destaca-se, também, que essa variável permite analisar quais características estão associadas a uma maior ocorrência do fenômeno.
+
+Assim, optou-se por analisar os valores \verb|p| e a razão de chances (OR — do inglês \textit{Odds Ratio}) com intervalos de confiança de 95\%, para avaliar, respectivamente, a significância e a força e a direção da associação entre o indicador de ausência e as variáveis preditoras.
+
+Como critério para analisar a significância, estabeleceu-se um limiar para valores \verb|p| de 0,05, sendo os resultados menores que esse valor interpretados como indício de significância, o que equivale a considerar significativas as associações cujo intervalo de confiança de 95\% para a OR não inclui o valor 1.
+
+De acordo com \citeonline{chen2010odds}, conforme a razão de chances se afasta de 1, seja aumentando ou diminuindo, mais forte é a associação. Portanto, valores de OR maiores que 1 foram interpretados como indício de maior chance de ausência e valores menores que 1 como indício de menor chance, em relação à categoria de referência. Além disso, com base em \citeonline{hosmer2013logistic}, a força da associação foi avaliada pela distância multiplicativa de OR em relação a 1.
+
+A seção a seguir apresenta os resultados obtidos com a regressão logística para avaliar os mecanismos de ausência de algumas das variáveis, partindo do indicador de ausência e variáveis com maior relação.
+
+\paragraph{Resultados da Regressão Logística}
+
+A variável-alvo do modelo, relativa à evasão, foi derivada da questão 20 do
+questionário do aluno, que possui o enunciado: "Alguma vez você abandonou a escola deixando de frequentá-la até o final do ano escolar?". As respostas correspondentes a "Sim, uma vez", "Sim, duas vezes ou mais" e "Nunca" foram codificadas como \verb|EVASAO = 1|, \verb|EVASAO = 2| e \verb|EVASAO = 0|, respectivamente. Registros com resposta nula ou em branco para essa variável foram excluídos da análise. Destaca-se que essa variável captura o histórico de abandono autorrelatado pelo próprio aluno, configurando-se como uma verificação válida para o fenômeno da evasão escolar.
+
+\section{Pré-processamento}
+Após a coleta e mapeamento das variáveis, foi realizado o pré-processamento, com o objetivo de garantir a qualidade e adequação da base para o treinamento dos
+modelos de classificação. Todas as etapas foram implementadas na linguagem
+\textit{Python}, com o auxílio das bibliotecas Pandas e \textit{Scikit-learn}.
+
+Inicialmente, procedeu-se à análise de valores ausentes: as respostas codificadas como nulo (*) ou branco (.) no dicionário do SAEB foram tratadas como
+dados faltantes e convertidas para o padrão NaN. Em seguida, as variáveis com
+percentual de valores ausentes superior a 50\% e não classificadas como essenciais
+para o treinamento do modelo foram descartadas. Para as demais, aplicou-se
+imputação baseada em medidas de tendência central, utilizando a moda para variáveis categóricas e a mediana para as numéricas. Essa estratégia é respaldada
+por Hair et al. (2019) e Kuhn e Johnson (2013), que apontam a abordagem como
+adequada para a mitigação do impacto de dados omissos sem introduzir vieses
+artificiais em distribuições marcadamente assimétricas ou de natureza qualitativa.
+
+Em seguida, as variáveis foram codificadas de acordo com sua natureza:
+variáveis categóricas e variáveis numéricas. Para os atributos de caráter nominal, nos quais não existe ordenação entre as categorias, como variáveis de ambiente e perfil do estudante (ex.: IN\_PUBLICA, sexo do aluno ou raça/cor), aplicou-se a técnica de \textit{One-Hot Encoding} (codificação binária), gerando subcolunas indicadoras para cada
+classe existente. Para os atributos de natureza ordinal, que apresentam uma
+hierarquia ou progressão lógica bem definida, como a faixa etária tratada do estudante (Idade\_Numérica) ou o nível de escolaridade dos pais, utilizou-se \textit{Ordinal Encoding} (ou \textit{Label Encoding}), mapeando as variáveis textuais para uma escala numérica sequencial que preserva a relação de grandeza e ordenação das respostas originais do questionário.
+
+Por fim, verificou-se o desbalanceamento entre as classes da variável-alvo
+Abandono\_Escola: 43,2\% não foi preenchido, 54,5\% nunca evadiu, 2\% evadiram uma única vez e 0,3\% evadiram pelo menos duas vezes. Diante desse cenário, Rattan et al. (2021) mostram que a técnica de balanceamento \textit{Synthetic Minority Over-sampling
+Technique} (SMOTE) melhora o desempenho de técnicas de \textit{Machine Learning}, sendo aplicada neste trabalho.
+
+\section{Engenharia de Atributos}
+\subsection{Critérios de inclusão e exclusão}
+A seleção dos dados foi realizada com base nos seguintes critérios de inclusão:
+
+\begin{itemize}
+    \item Registros pertencentes à região do Estado de São Paulo;
+    \item Registros vinculados exclusivamente a instituições públicas de ensino;
+    \item Variáveis relacionadas aos fatores socioeconômicos, familiares, motivacionais
+e de lazer.
+\end{itemize}
+
+\subsection{Variáveis selecionadas}
+As variáveis preditoras foram selecionadas com base na relevância teórica apontada pela literatura sobre fatores de risco à evasão escolar (NERI, 2015; BAKER; ISOTANI; CARVALHO, 2011), abrangendo quatro dimensões: suporte familiar, engajamento escolar, uso do tempo e trajetória e acesso. O mapeamento completo das variáveis utilizadas no \textit{dataset}, bem como suas respectivas nomenclaturas e tipo de dado, encontra-se estruturado na Tabela 1.
+
+\begin{table}[ht]
+\centering
+
+\caption{Variáveis do modelo}
+
+\begin{threeparttable}
+
+\begin{tabular}{lcc}
+
+\toprule
+
+Variável & Nome & Tipo \\
+
+\midrule
+
+TX\_RESP\_Q01 & Gênero do estudante  & Texto (1) \\
+
+TX\_RESP\_Q02 & Idade do estudante & Texto (1) \\
+
+TX\_RESP\_Q08 & Escolaridade da mãe  & Texto (1) \\
+
+TX\_RESP\_Q09 & Escolaridade do pai & Texto (1) \\
+
+TX\_RESP\_Q10c & Incentivo estudos dos pais & Texto (1) \\
+
+TX\_RESP\_Q10e & Incentivo presença dos pais & Texto (1) \\
+
+TX\_RESP\_Q14 & Tempo de percurso & Texto (1) \\
+
+TX\_RESP\_Q17 & Idade de ingresso na escola & Texto (1) \\
+
+TX\_RESP\_Q19 & Reprovação & Texto (1) \\
+
+TX\_RESP\_Q20 & Abandono escolar & Texto (1) \\
+
+TX\_RESP\_Q21a & Tempo de estudo fora da escola & Texto (1) \\
+
+TX\_RESP\_Q21c & Tempo de trabalho em casa & Texto (1) \\
+
+TX\_RESP\_Q21d & Tempo de trabalho fora de casa & Texto (1) \\
+
+TX\_RESP\_Q21e & Tempo de lazer do aluno  & Texto (1) \\
+
+TX\_RESP\_Q23a & Interesse pelo que foi ensinado & Texto (1) \\
+
+TX\_RESP\_Q23b & Aluno se sente motivado pelo ensino  & Texto (1) \\
+
+TX\_RESP\_Q23i & Incentivo de estudo dos professores & Texto (1) \\
+
+ID\_SERIE & Ano escolar & Inteiro (2) \\
+
+NU\_TIPO\_NIVEL\_INSE & Indicador de nível socioeconômico  & Inteiro (1) \\
+\bottomrule
+
+\end{tabular}
+
+\fonteTabela{Autoria própria (2026).}
+
+\end{threeparttable}
+
+\end{table}
+
+\subsection{Descrição das variáveis do modelo}
+As variáveis listadas na Tabela 1 foram selecionadas com base na literatura sobre
+evasão escolar. A seguir, apresenta-se a justificativa para a inclusão de cada uma:
+
+\begin{itemize}
+    \item TX\_RESP\_Q01 – Gênero do estudante: Identifica o sexo do aluno. Estudos indicam diferenças de risco de evasão entre gêneros, especialmente associadas ao trabalho precoce e responsabilidades domésticas.
+    \item TX\_RESP\_Q02 – Idade do estudante: Registra a faixa etária do aluno. Alunos mais velhos para a série cursada tendem a apresentar maior risco de
+    abandono.
+    \item TX\_RESP\_Q08 – Escolaridade da mãe: Nível de instrução da mãe ou
+    responsável feminina. Quanto menor a escolaridade dos pais, menor tende a
+    ser o suporte e as expectativas educacionais em casa.
+    \item TX\_RESP\_Q09 – Escolaridade do pai: Nível de instrução do pai ou
+    responsável masculino. Complementa a variável anterior na avaliação do
+    capital cultural familiar.
+    \item TX\_RESP\_Q10c – Incentivo estudos dos pais: Frequência com que os pais incentivam o aluno a estudar. O envolvimento familiar é fator protetivo reconhecido contra a evasão.
+    \item TX\_RESP\_Q10e – Incentivo presença dos pais: Frequência com que os pais incentivam o aluno a comparecer às aulas. Reflete o grau de acompanhamento ativo da vida escolar pelo responsável.
+    \item TX\_RESP\_Q14 – Tempo de percurso: Tempo de deslocamento até a escola. Distâncias longas representam barreira de acesso, especialmente em regiões de maior vulnerabilidade.
+    \item TX\_RESP\_Q17 – Idade de ingresso na escola: Idade com que o aluno entrou na escola. Ingressos tardios podem indicar atrasos na trajetória escolar associados a maior risco de evasão
+    \item  TX\_RESP\_Q19 – Reprovação: Indica se o aluno já foi reprovado e quantas vezes. É um dos preditores mais robustos de risco de abandono escolar na literatura.
+    \item TX\_RESP\_Q20 – Abandono escolar: Variável-alvo. Registra se o aluno já abandonou a escola antes do final do ano letivo.
+    \item TX\_RESP\_Q21a – Tempo de estudo fora da escola: Tempo dedicado a estudos e lições de casa fora do ambiente escolar. Reflete o engajamento acadêmico do aluno além da sala de aula.
+    \item TX\_RESP\_Q21c – Tempo de trabalho em casa: Tempo dedicado a afazeres domésticos. A sobrecarga com tarefas do lar, especialmente entre meninas, impacta diretamente a permanência escolar.
+    \item TX\_RESP\_Q21d – Tempo de trabalho fora de casa: Tempo dedicado a trabalho remunerado ou não fora do domicílio. A inserção precoce no mercado de trabalho é um dos principais fatores de risco à evasão.
+    \item TX\_RESP\_Q21e – Tempo de lazer do aluno: Tempo dedicado a atividades de lazer fora da escola. Auxilia na compreensão da distribuição do tempo extraescolar do aluno.
+    \item TX\_RESP\_Q23a – Interesse pelo que foi ensinado: Grau de interesse do aluno pelo conteúdo escolar. Baixo interesse é indicativo de desvinculação com a escola e risco de abandono.
+    \item TX\_RESP\_Q23b – Aluno se sente motivado pelo ensino: Motivação do aluno para aplicar o que foi ensinado no dia a dia. Complementa a variável anterior na avaliação do engajamento escolar.
+    \item TX\_RESP\_Q23i – Incentivo estudo dos professores: Percepção do aluno sobre o quanto seus professores o motivam a continuar estudando. Baixo engajamento docente está associado ao desinteresse e abandono.
+    \item ID\_SERIE – Ano escolar: Identifica a série do Ensino Médio cursada pelo aluno, permitindo analisar em qual etapa o risco de abandono é mais concentrado.
+    \item NU\_TIPO\_NIVEL\_INSE – Indicador de nível socioeconômico: Classifica o aluno em um dos oito níveis socioeconômicos calculados pelo INEP,sintetizando as condições materiais do estudante em uma única variável ordinal comparável nacionalmente.
+
+\end{itemize}
+
+\section{Seleção de técnicas de treinamento de Aprendizado de Máquina}
+
+Diversos estudos têm investigado a aplicação de técnicas de Aprendizado de
+Máquina na predição da evasão escolar. Na literatura, Teodoro e Kappel (2020)
+analisaram o uso de algoritmos supervisionados para prever o risco de evasão em instituições públicas de ensino superior, utilizando dados do Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP). Os autores avaliaram modelos como \textit{Naive Bayes}, \textit{k-Nearest Neighbors} (k-NN), Árvores de Decisão e Redes Neurais \textit{Multilayer Perceptron} (MLP), constatando que o algoritmo \textit{Random Forest} apresentou desempenho mais robusto entre os métodos analisados, evidenciando a viabilidade de abordagens supervisionadas para lidar com a complexidade dos dados.
+
+Do mesmo modo, Barbosa et al. (2023) realizaram um estudo focado no Instituto Federal de Pernambuco (IFPE), comparando os algoritmos \textit{XGBoost}, \textit{Random Forest} e Árvores de Decisão para a predição da evasão escolar. Os resultados indicaram que o modelo \textit{XGBoost} obteve desempenho superior em relação aos demais métodos avaliados.
+
+Além disso, Pereira et al. (2025) investigaram estratégias voltadas à retenção de estudantes em disciplinas de Matemática como forma de mitigar a evasão escolar no Instituto Federal do Ceará (IFCE). Para isso, empregaram os algoritmos Regressão Logística e \textit{Naive Bayes}, verificando que a Regressão Logística apresentou os melhores resultados na tarefa de predição.
+
+Diante da presença de uma variável-alvo no conjunto de dados obtido, a estratégia deste trabalho tem como foco o uso de técnicas de aprendizado
+supervisionado. Como demonstrado nos estudos analisados, esse paradigma de
+treinamento tem sido amplamente aplicado com sucesso na utilização de algoritmos
+de Aprendizado de Máquina para a predição da evasão escolar sob diferentes
+perspectivas e contextos educacionais.
+
+\section{Treinamento dos Modelos}
+Para realizar o aprendizado do conceito e avaliar o grau de eficácia de modelos de predição, o conjunto de dados é dividido em duas partições mutuamente exclusivas, denominadas conjunto de treinamento e conjunto de testes. Com isso, um dos estimadores utilizados é o \textit{Holdout}, que divide os dados em uma porcentagem fixa de exemplos para treinamento e teste, com o objetivo de avaliar a capacidade preditiva e a precisão de um modelo (MONARD; BARANAUSKAS, 2003).
+
+Nesse aspecto, Gholamy, Kreinovich e Kosheleva (2018) demonstram que uma
+divisão adequada da base de dados consiste, aproximadamente, em 80\% dos
+exemplos para treinamento e 20\% para testes.
+
+Logo, esse método foi adotado para a separação dos exemplos para o
+treinamento do modelo.
