@@ -1,0 +1,27 @@
+EVASÃO ESCOLAR — DEMONSTRADOR SAEB 2023
+
+COMO ABRIR
+1. Extraia o ZIP inteiro para uma pasta no Windows.
+2. Abra EvasaoEscolar.exe. Python e internet não são necessários.
+3. Preencha as 15 perguntas e selecione Avaliar.
+
+O QUE O RESULTADO SIGNIFICA
+O número representa a associação estatística do perfil informado com o grupo
+de estudantes que declarou já ter abandonado a escola alguma vez. A base é o
+Saeb 2023, alunos do ensino médio público do estado de São Paulo. O modelo
+não foi validado para prever abandono futuro e não deve determinar sozinho
+decisões sobre um estudante.
+
+BASE E VALIDAÇÃO
+O alvo é a resposta à questão TX_RESP_Q20: A = nunca; B/C = uma vez ou mais.
+Foram usados 307.132 registros rotulados, dos quais 12.446 na classe positiva.
+O treinamento usou 184.290 registros, a calibração 61.415 e o teste 61.427.
+As escolas não se repetem entre esses três conjuntos.
+No teste: sensibilidade 52,7%, precisão 17,4%, AUC-PR 0,172 e AUC-ROC 0,794.
+O limiar de classificação foi escolhido no conjunto de calibração pelo F2.
+
+ARQUIVOS
+EvasaoEscolar.exe e a pasta _internal fazem a aplicação funcionar.
+modelo.json contém apenas regras, categorias e coeficientes; não contém
+registros de alunos. A pasta fonte documenta o código do demonstrador e do
+treinamento; não é necessária para executar o aplicativo.

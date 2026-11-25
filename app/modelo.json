@@ -1,0 +1,298 @@
+{
+  "versao_formato": 1,
+  "titulo": "Associação com histórico declarado de abandono escolar",
+  "escopo": "Saeb 2023; ensino médio público do estado de São Paulo",
+  "aviso": "O indicador se refere a histórico declarado de abandono. Não estima abandono futuro.",
+  "campos": [
+    {
+      "chave": "escolaridade_mae",
+      "coluna_saeb": "TX_RESP_Q08",
+      "rotulo": "Escolaridade da mãe",
+      "opcoes": {
+        "A": "Não completou o 5º ano do Ensino Fundamental",
+        "B": "Ensino Fundamental, até o 5º ano",
+        "C": "Ensino Fundamental completo",
+        "D": "Ensino Médio completo",
+        "E": "Ensino Superior completo (faculdade ou graduação)",
+        "F": "Não sei"
+      },
+      "imputar": "D",
+      "pesos": {
+        "A": 0.22888651631573553,
+        "B": 0.17581016331286117,
+        "C": 0.044881789762570075,
+        "D": -0.12213019438400811,
+        "E": -0.15740277166721664,
+        "F": 0.15999996655667245
+      }
+    },
+    {
+      "chave": "escolaridade_pai",
+      "coluna_saeb": "TX_RESP_Q09",
+      "rotulo": "Escolaridade do pai",
+      "opcoes": {
+        "A": "Não completou o 5º ano do Ensino Fundamental",
+        "B": "Ensino Fundamental, até o 5º ano",
+        "C": "Ensino Fundamental completo",
+        "D": "Ensino Médio completo",
+        "E": "Ensino Superior completo (faculdade ou graduação)",
+        "F": "Não sei"
+      },
+      "imputar": "D",
+      "pesos": {
+        "A": 0.21277209883495893,
+        "B": 0.04258578798282887,
+        "C": 0.03371620529170507,
+        "D": -0.13712268439139094,
+        "E": -0.03736054786377103,
+        "F": 0.21545461004236313
+      }
+    },
+    {
+      "chave": "incentivo_estudos_pais",
+      "coluna_saeb": "TX_RESP_Q10c",
+      "rotulo": "Incentivo dos responsáveis para estudar",
+      "opcoes": {
+        "A": "Nunca ou quase nunca",
+        "B": "De vez em quando",
+        "C": "Sempre ou quase sempre"
+      },
+      "imputar": "C",
+      "pesos": {
+        "A": 0.313130986807378,
+        "B": 0.09617009421778726,
+        "C": -0.07925561112630305
+      }
+    },
+    {
+      "chave": "incentivo_presenca_pais",
+      "coluna_saeb": "TX_RESP_Q10e",
+      "rotulo": "Incentivo dos responsáveis para ir à escola",
+      "opcoes": {
+        "A": "Nunca ou quase nunca",
+        "B": "De vez em quando",
+        "C": "Sempre ou quase sempre"
+      },
+      "imputar": "C",
+      "pesos": {
+        "A": 0.35136278776452845,
+        "B": 0.1923420430944017,
+        "C": -0.2136593609589656
+      }
+    },
+    {
+      "chave": "reprovacao",
+      "coluna_saeb": "TX_RESP_Q19",
+      "rotulo": "Reprovações anteriores",
+      "opcoes": {
+        "A": "Não",
+        "B": "Sim, uma vez",
+        "C": "Sim, duas vezes ou mais"
+      },
+      "imputar": "A",
+      "pesos": {
+        "A": -1.503976588091828,
+        "B": 0.6741035928397966,
+        "C": 1.1599184651516787
+      }
+    },
+    {
+      "chave": "idade_inicio_estudos",
+      "coluna_saeb": "TX_RESP_Q17",
+      "rotulo": "Idade em que começou a estudar",
+      "opcoes": {
+        "A": "3 anos ou menos",
+        "B": "4 ou 5 anos",
+        "C": "6 ou 7 anos",
+        "D": "8 anos ou mais"
+      },
+      "imputar": "B",
+      "pesos": {
+        "A": -0.15489914370097985,
+        "B": -0.0498386550430858,
+        "C": -0.028378309893274146,
+        "D": 0.5631615785359392
+      }
+    },
+    {
+      "chave": "tempo_viagem_escola",
+      "coluna_saeb": "TX_RESP_Q14",
+      "rotulo": "Tempo até a escola",
+      "opcoes": {
+        "A": "Menos de 30 minutos",
+        "B": "Entre 30 minutos e uma hora",
+        "C": "Mais de uma hora"
+      },
+      "imputar": "A",
+      "pesos": {
+        "A": 0.029688869934975576,
+        "B": 0.10434750690963353,
+        "C": 0.19600909305430222
+      }
+    },
+    {
+      "chave": "categoria_ensino",
+      "coluna_saeb": "ID_SERIE",
+      "rotulo": "Modalidade do ensino médio",
+      "opcoes": {
+        "12": "Ensino médio tradicional (3ª/4ª série)",
+        "13": "Ensino médio integrado (3ª/4ª série)"
+      },
+      "imputar": "12",
+      "pesos": {
+        "12": 0.3792007584403149,
+        "13": -0.049155288540388115
+      }
+    },
+    {
+      "chave": "tempo_estudos_fora",
+      "coluna_saeb": "TX_RESP_Q21a",
+      "rotulo": "Tempo de estudo fora da escola",
+      "opcoes": {
+        "A": "Não uso meu tempo para isso",
+        "B": "Menos de 1 hora",
+        "C": "Entre 1 e 2 horas",
+        "D": "Mais de 2 horas"
+      },
+      "imputar": "B",
+      "pesos": {
+        "A": 0.44969573104706956,
+        "B": 0.026547367222877472,
+        "C": -0.14091685061784273,
+        "D": -0.005280777754688296
+      }
+    },
+    {
+      "chave": "tempo_trabalho_casa",
+      "coluna_saeb": "TX_RESP_Q21c",
+      "rotulo": "Tempo de trabalho em casa",
+      "opcoes": {
+        "A": "Não uso meu tempo para isso",
+        "B": "Menos de 1 hora",
+        "C": "Entre 1 e 2 horas",
+        "D": "Mais de 2 horas"
+      },
+      "imputar": "C",
+      "pesos": {
+        "A": 0.16160155292678038,
+        "B": -0.0017656241816239701,
+        "C": 0.024461401450281365,
+        "D": 0.1457481397023278
+      }
+    },
+    {
+      "chave": "tempo_trabalho_fora",
+      "coluna_saeb": "TX_RESP_Q21d",
+      "rotulo": "Tempo de trabalho fora de casa",
+      "opcoes": {
+        "A": "Não uso meu tempo para isso",
+        "B": "Menos de 1 hora",
+        "C": "Entre 1 e 2 horas",
+        "D": "Mais de 2 horas"
+      },
+      "imputar": "D",
+      "pesos": {
+        "A": -0.08647304551569225,
+        "B": 0.1867223352882088,
+        "C": 0.1482142965076624,
+        "D": 0.08158188361894785
+      }
+    },
+    {
+      "chave": "tempo_lazer",
+      "coluna_saeb": "TX_RESP_Q21e",
+      "rotulo": "Tempo de lazer",
+      "opcoes": {
+        "A": "Não uso meu tempo para isso",
+        "B": "Menos de 1 hora",
+        "C": "Entre 1 e 2 horas",
+        "D": "Mais de 2 horas"
+      },
+      "imputar": "D",
+      "pesos": {
+        "A": 0.2828969544335842,
+        "B": 0.10289576272493968,
+        "C": -0.05294138304120205,
+        "D": -0.002805864219018208
+      }
+    },
+    {
+      "chave": "incentivo_estudos_professores",
+      "coluna_saeb": "TX_RESP_Q23i",
+      "rotulo": "Professores incentivam a estudar",
+      "opcoes": {
+        "A": "Concordo totalmente",
+        "B": "Concordo",
+        "C": "Discordo",
+        "D": "Discordo totalmente"
+      },
+      "imputar": "B",
+      "pesos": {
+        "A": 0.05718340652256402,
+        "B": -0.05272103626253446,
+        "C": 0.0313421556327185,
+        "D": 0.2942409440051499
+      }
+    },
+    {
+      "chave": "interesse_ensino",
+      "coluna_saeb": "TX_RESP_Q23a",
+      "rotulo": "Interesse pelo conteúdo das aulas",
+      "opcoes": {
+        "A": "Concordo totalmente",
+        "B": "Concordo",
+        "C": "Discordo",
+        "D": "Discordo totalmente"
+      },
+      "imputar": "B",
+      "pesos": {
+        "A": 0.19236512733023126,
+        "B": 0.0417529475032178,
+        "C": 0.012423671316157726,
+        "D": 0.08350372374745825
+      }
+    },
+    {
+      "chave": "motivacao_estudos",
+      "coluna_saeb": "TX_RESP_Q23b",
+      "rotulo": "Motivação para usar o que aprendeu",
+      "opcoes": {
+        "A": "Concordo totalmente",
+        "B": "Concordo",
+        "C": "Discordo",
+        "D": "Discordo totalmente"
+      },
+      "imputar": "C",
+      "pesos": {
+        "A": 0.07648584331502022,
+        "B": 0.043693361926973484,
+        "C": 0.09456900050998233,
+        "D": 0.11529726414610496
+      }
+    }
+  ],
+  "intercepto": 0.3300454699019965,
+  "calibracao": {
+    "coeficiente": 0.9454752773372763,
+    "intercepto": -3.1912175196442023
+  },
+  "limiar": 0.06504198130132183,
+  "contagens": {
+    "total": 2091337,
+    "sp_publica": 540962,
+    "rotulados": 307132,
+    "classe_0": 294686,
+    "classe_1": 12446
+  },
+  "avaliacao_teste": {
+    "n": 61427,
+    "positivos": 2490,
+    "limiar": 0.06504198130132183,
+    "precisao": 0.17358540454785829,
+    "sensibilidade": 0.5273092369477912,
+    "f2": 0.37462908011869434,
+    "auc_pr": 0.1722747660710574,
+    "auc_roc": 0.7937417893574059,
+    "brier": 0.036064282823003384
+  }
+}

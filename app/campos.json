@@ -1,0 +1,165 @@
+[
+  {
+    "chave": "escolaridade_mae",
+    "coluna_saeb": "TX_RESP_Q08",
+    "rotulo": "Escolaridade da mãe",
+    "opcoes": {
+      "A": "Não completou o 5º ano do Ensino Fundamental",
+      "B": "Ensino Fundamental, até o 5º ano",
+      "C": "Ensino Fundamental completo",
+      "D": "Ensino Médio completo",
+      "E": "Ensino Superior completo (faculdade ou graduação)",
+      "F": "Não sei"
+    }
+  },
+  {
+    "chave": "escolaridade_pai",
+    "coluna_saeb": "TX_RESP_Q09",
+    "rotulo": "Escolaridade do pai",
+    "opcoes": {
+      "A": "Não completou o 5º ano do Ensino Fundamental",
+      "B": "Ensino Fundamental, até o 5º ano",
+      "C": "Ensino Fundamental completo",
+      "D": "Ensino Médio completo",
+      "E": "Ensino Superior completo (faculdade ou graduação)",
+      "F": "Não sei"
+    }
+  },
+  {
+    "chave": "incentivo_estudos_pais",
+    "coluna_saeb": "TX_RESP_Q10c",
+    "rotulo": "Incentivo dos responsáveis para estudar",
+    "opcoes": {
+      "A": "Nunca ou quase nunca",
+      "B": "De vez em quando",
+      "C": "Sempre ou quase sempre"
+    }
+  },
+  {
+    "chave": "incentivo_presenca_pais",
+    "coluna_saeb": "TX_RESP_Q10e",
+    "rotulo": "Incentivo dos responsáveis para ir à escola",
+    "opcoes": {
+      "A": "Nunca ou quase nunca",
+      "B": "De vez em quando",
+      "C": "Sempre ou quase sempre"
+    }
+  },
+  {
+    "chave": "reprovacao",
+    "coluna_saeb": "TX_RESP_Q19",
+    "rotulo": "Reprovações anteriores",
+    "opcoes": {
+      "A": "Não",
+      "B": "Sim, uma vez",
+      "C": "Sim, duas vezes ou mais"
+    }
+  },
+  {
+    "chave": "idade_inicio_estudos",
+    "coluna_saeb": "TX_RESP_Q17",
+    "rotulo": "Idade em que começou a estudar",
+    "opcoes": {
+      "A": "3 anos ou menos",
+      "B": "4 ou 5 anos",
+      "C": "6 ou 7 anos",
+      "D": "8 anos ou mais"
+    }
+  },
+  {
+    "chave": "tempo_viagem_escola",
+    "coluna_saeb": "TX_RESP_Q14",
+    "rotulo": "Tempo até a escola",
+    "opcoes": {
+      "A": "Menos de 30 minutos",
+      "B": "Entre 30 minutos e uma hora",
+      "C": "Mais de uma hora"
+    }
+  },
+  {
+    "chave": "categoria_ensino",
+    "coluna_saeb": "ID_SERIE",
+    "rotulo": "Modalidade do ensino médio",
+    "opcoes": {
+      "12": "Ensino médio tradicional (3ª/4ª série)",
+      "13": "Ensino médio integrado (3ª/4ª série)"
+    }
+  },
+  {
+    "chave": "tempo_estudos_fora",
+    "coluna_saeb": "TX_RESP_Q21a",
+    "rotulo": "Tempo de estudo fora da escola",
+    "opcoes": {
+      "A": "Não uso meu tempo para isso",
+      "B": "Menos de 1 hora",
+      "C": "Entre 1 e 2 horas",
+      "D": "Mais de 2 horas"
+    }
+  },
+  {
+    "chave": "tempo_trabalho_casa",
+    "coluna_saeb": "TX_RESP_Q21c",
+    "rotulo": "Tempo de trabalho em casa",
+    "opcoes": {
+      "A": "Não uso meu tempo para isso",
+      "B": "Menos de 1 hora",
+      "C": "Entre 1 e 2 horas",
+      "D": "Mais de 2 horas"
+    }
+  },
+  {
+    "chave": "tempo_trabalho_fora",
+    "coluna_saeb": "TX_RESP_Q21d",
+    "rotulo": "Tempo de trabalho fora de casa",
+    "opcoes": {
+      "A": "Não uso meu tempo para isso",
+      "B": "Menos de 1 hora",
+      "C": "Entre 1 e 2 horas",
+      "D": "Mais de 2 horas"
+    }
+  },
+  {
+    "chave": "tempo_lazer",
+    "coluna_saeb": "TX_RESP_Q21e",
+    "rotulo": "Tempo de lazer",
+    "opcoes": {
+      "A": "Não uso meu tempo para isso",
+      "B": "Menos de 1 hora",
+      "C": "Entre 1 e 2 horas",
+      "D": "Mais de 2 horas"
+    }
+  },
+  {
+    "chave": "incentivo_estudos_professores",
+    "coluna_saeb": "TX_RESP_Q23i",
+    "rotulo": "Professores incentivam a estudar",
+    "opcoes": {
+      "A": "Concordo totalmente",
+      "B": "Concordo",
+      "C": "Discordo",
+      "D": "Discordo totalmente"
+    }
+  },
+  {
+    "chave": "interesse_ensino",
+    "coluna_saeb": "TX_RESP_Q23a",
+    "rotulo": "Interesse pelo conteúdo das aulas",
+    "opcoes": {
+      "A": "Concordo totalmente",
+      "B": "Concordo",
+      "C": "Discordo",
+      "D": "Discordo totalmente"
+    }
+  },
+  {
+    "chave": "motivacao_estudos",
+    "coluna_saeb": "TX_RESP_Q23b",
+    "rotulo": "Motivação para usar o que aprendeu",
+    "opcoes": {
+      "A": "Concordo totalmente",
+      "B": "Concordo",
+      "C": "Discordo",
+      "D": "Discordo totalmente"
+    }
+  }
+]
