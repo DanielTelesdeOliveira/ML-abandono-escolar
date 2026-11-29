@@ -64,10 +64,8 @@ A partir dessa estrutura, derivam-se as métricas de Precisão e Sensibilidade \
 Como essas duas métricas frequentemente operam em direções opostas, é necessária a observação do \textit{F1-Score}. Segundo \citeonline{provost2013datascience}, o escore F1 \textit{(F1-Score)} constitui a média harmônica entre a Precisão e a Sensibilidade, fornecendo um indicador único e equilibrado para atestar a robustez geral do modelo preditivo desenvolvido.
 
 \subsection{Matriz de confusão}
-Uma matriz de confusão é uma ferramenta usada para avaliar o desempenho de um classificador ao verificar quantos exemplos foram categorizados corretamente em suas classes \cite{manning2008information}.
-
-Conforme ilustrada   pela Figura 1, a tabela é composta pelos seguintes elementos:
-
+Segundo \citeonline{manning2008information}, uma matriz de confusão é uma ferramenta usada para avaliar o desempenho de um classificador ao verificar quantos exemplos foram categorizados corretamente em suas classes. \citeonline{fawcett2006roc} descreve essa ferramenta como tabela de dupla entrada que contabiliza os acertos e erros do classificador.
+Conforme ilustrada pela Figura ~\ref{fig:matriz_confusao_refTeorico}, e, descrito por \citeonline{fawcett2006roc}, a tabela é composta pelos seguintes elementos:
 \begin{itemize}
     \item Verdadeiro Positivo (VP): um resultado previsto corretamente;
     \item Verdadeiro Negativo (VN): um resultado negativo previsto corretamente;
@@ -75,7 +73,7 @@ Conforme ilustrada   pela Figura 1, a tabela é composta pelos seguintes element
     \item Falso Negativo (FN): um resultado positivo previsto como negativo.
 \end{itemize}
 
-\citeonline{rainio2024evaluation} definem que a partir da Matriz de confusão é possível obter outras métricas de desempenho comumente usadas para a classificação binária, sendo elas:
+De acordo com \citeonline {rainio2024evaluation} com ela é possível obter outras métricas de desempenho comumente usadas para a classificação binária, sendo elas:
 
 A acurácia é definida pela seguinte equação:
 \begin{equation}
@@ -97,9 +95,14 @@ A precisão é obtida através de:
     \text{Precisão} = \frac{VP}{VP + FP}
 \end{equation}
 
-Por fim, a F1-Score tem seu o valor avaliado por:
+Escore F1 \textit{F1-Score}: média harmônica de precisão e sensibilidade:
 \begin{equation}
     \text{F1-Score} = \frac{2 \times \text{Precisão} \times \text{Sensibilidade}}{\text{Precisão} + \text{Sensibilidade}}
+\end{equation}
+
+Escore $F_\beta$ (\textit{$F_\beta$-Score}): generalização do Escore F1 que permite atribuir pesos distintos à precisão e à sensibilidade por meio do parâmetro $\beta$:
+\begin{equation}
+    \text{F}_\beta\text{-Score} = (1 + \beta^2) \times \frac{\text{Precisão} \times \text{Sensibilidade}}{(\beta^2 \times \text{Precisão}) + \text{Sensibilidade}}
 \end{equation}
 
 \figuraABNT
@@ -108,6 +111,11 @@ Por fim, a F1-Score tem seu o valor avaliado por:
 {Imagens/referencial_teorico/matriz_confusao.png}
 {0.8\textwidth}
 {Adaptado de Fawcett (2006).}
+
+Complementando a descrição do Escore F1, \cite{provost2013datascience} explicam que ela fornece indicador único e equilibrado para atestar a robustez geral do modelo preditivo desenvolvido.
+
+Segundo \citeonline{sokolova2009}, em cenários nos quais os falsos negativos apresentam custo mais elevado do que falsos positivos, utiliza-se a variação com  $\beta$=2, denominada Escore F2 (\textit{F2-Score}). Diferentemente do Escore F1, que equilibra igualmente as duas métricas, o Escore F2 confere maior peso à sensibilidade, penalizando de forma mais severa a omissão de casos positivos e favorecendo  a identificação da classe minoritária \cite{he2009learning}. 
+
 
 \subsection{Gráfico ROC}
 O gráfico de Características de Operação do Receptor \textit{(ROC - Receiver Operating Characteristcs)} consiste em uma técnica usada para visualizar, organizar e selecionar classificadores com base em seu desempenho \cite{fawcett2006roc}.
