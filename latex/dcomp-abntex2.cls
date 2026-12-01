@@ -114,7 +114,7 @@
 \renewcommand{\imprimircapa}{%
   \begin{capa}%
   
-		\centering \includegraphics[scale=0.3]{Imagens/logo_puc-sp.eps}
+		\centering \includegraphics[scale=0.3]{Imagens/logo_puc-sp.png}
 		
 		\imprimirinstituicao
 	    \vspace*{\fill}
@@ -133,7 +133,7 @@
     	\vspace*{2.0cm}
 	    \vspace*{\fill}
     
-    	\imprimirlogo
+    	
     
     	{\imprimirlocal}
 	    \par

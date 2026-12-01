@@ -1,7 +1,7 @@
 \chapter{RESULTADOS E DISCUSSÕES}
 Este capítulo discute as métricas de avaliação adotadas e os resultados obtidos pelos modelos desenvolvidos, estabelecendo comparações entre seus desempenhos e com os resultados e conclusões encontradas na literatura. Por fim, é apresentado o protótipo desenvolvido com o objetivo de facilitar a utilização do modelo.
 
-\subsection{Métricas Adotas}
+\section{Métricas Adotas}
 Para avaliar os desempenhos dos modelos de classificação e interpretar seu comportamento, foram aderidas as seguintes métricas:
 
 \begin{itemize}
@@ -9,8 +9,274 @@ Para avaliar os desempenhos dos modelos de classificação e interpretar seu com
 \item Precisão: informa a confiabilidade, mostrando a proporção de previsões positivas que foram feitas corretamente;
 \item Sensibilidade: representa a capacidade do modelo de identificar corretamente os casos pertencentes à classe positiva;
 \item Especificidade: mostra a capacidade do modelo de identificar corretamente os casos pertencentes à classe negativa;
-\item F1-Score: combina o equilíbrio entre precisão e sensibilidade;
+\item Escore F1 (\textit{Score F1}): combina o equilíbrio entre precisão e sensibilidade;
 \item AUC-ROC: revela a capacidade de diferenciação entre as classes positivas e negativas, considerando diferentes limiares;
 \item PR-AUC: avalia a relação entre precisão e sensibilidade em diferentes limiares, auxiliando a analisar o desempenho em bases de dados desbalanceadas.
 \end{itemize}
-\section{Cronograma}
+
+Neste trabalho, ao verificar os erros dos modelos por meio de falsos positivos e falsos negativos, atribuiu-se maior importância à redução dos falsos negativos. Essa decisão foi baseada na hipótese de que, ao classificar incorretamente um estudante em situação de risco como pertencente à classe de não abandono, o modelo deixa de sinalizar a necessidade de acompanhamento ou intervenção.
+
+Consequentemente, esse estudante pode permanecer sem o auxílio necessário, aumentando a possibilidade de abandono escolar, com a resultante interrupção do vínculo com a instituição de ensino e possíveis dificuldades de retorno.
+
+Em relação aos falsos positivos, considerou-se que a identificação incorreta de um estudante como pertencente à classe de risco pode causar a destinação de recursos e na realização de intervenções desnecessárias, gerando custos adicionais à instituição. Entretanto, esse acompanhamento também pode contribuir para a identificação de outros fatores que estejam impactando negativamente a trajetória escolar do estudante, mesmo que não esteja efetivamente em situação de risco de abandono.
+
+Com essas considerações, selecionou-se a Sensibilidade como métrica prioritária para a escolha do melhor modelo nesse cenário, visto que ela representa a capacidade de identificar corretamente os estudantes pertencentes à classe de risco de abandono. Assim, priorizar essa métrica busca reduzir a ocorrência de falsos negativos, favorecendo a identificação do maior número possível de estudantes que necessitam de atenção. Além dela, foi considerada a \textit{Escore F1} para casos em que haja uma baixa precisão e alta sensibilidade, de forma a conciliar ambos e diminuir a quantidade de falsos positivos.
+
+\section{Ajuste de parâmetros}
+Para selecionar os valores dos principais parâmetros dos modelos, buscando alcançar um bom desempenho segundo as métricas prioritárias para a redução dos custos associados aos erros de classificação, foi utilizada a técnica \textit{Random Search}. A escolha dessa abordagem considerou o custo computacional envolvido no treinamento dos modelos, bem como a dimensão do conjunto de dados. Os parâmetros não submetidos ao processo de otimização foram definidos com base na literatura e nas características dos algoritmos.
+
+\subsubsection{\textit{Random Search}}
+O \textit{Random Search} é uma técnica de otimização de parâmetros que consiste em selecionar aleatoriamente combinações de valores dentro de um espaço de busca previamente definido, em vez de avaliar todas as combinações possíveis. Dessa forma, permite explorar diferentes configurações dos modelos com uma quantidade limitada de avaliações, reduzindo o custo computacional em comparação com uma busca exaustiva. Embora não garanta a identificação da combinação ótima, possibilita encontrar configurações com ótimo desempenho.
+
+\paragraph{Configuração}
+Para a configuração do método, optamos por realizar buscas com dez combinações de parâmetros por execução no conjunto de treino, usando a validação cruzada estratificada com cinco partições.
+
+ Além disso, vale destacar que essa partição possui finalidade distinta daquela utilizada para gerar as previsões OOF, visto que visa avaliar as configurações de parâmetros e selecionar aquelas com melhor desempenho segundo o critério definido e não produzir previsões para observações que não participaram do respectivo treinamento.
+
+ Com isso, a sensibilidade foi definida como métrica de otimização, visando maximizar a identificação dos casos positivos e reduzir a ocorrência de falsos negativos.
+
+ Após a otimização, os modelos foram avaliados considerando as demais métricas de desempenho. Nesse cenário, caso a precisão obtida fosse extremamente baixa, chegando a ser inferior que 10\%, foi considerado que o modelo apresenta uma quantidade excessiva de falsos positivos em relação aos verdadeiros positivos. Assim, uma nova busca de parâmetros era realizada, utilizando o Escore F1 como métrica de otimização, buscando alcançar um equilíbrio maior entre precisão e sensibilidade. Esse critério de precisão é uma escolha metodológica deste trabalho, não sendo aplicado de forma unânime.
+
+ Além disso, para garantir a reprodutibilidade dos experimentos, foi definido um valor para o parâmetro \textit{random state}, responsável por controlar a aleatoriedade na seleção das combinações.
+
+ O espaço de busca foi definido considerando os parâmetros mais relevantes para o desempenho dos algoritmos, sua complexidade computacional e o risco de sobreajuste. Com esse processo, foram selecionadas as configurações apresentadas no Quadro ~\ref{quadro:parametros_algoritmos}.
+ 
+ \begin{quadro}[H]
+    \centering
+    \caption{Parâmetros de configuração dos algoritmos}
+    \label{quadro:parametros_algoritmos}
+    \begin{tabular}{lp{9cm}}
+        \toprule
+        \textbf{Algoritmo} & \textbf{Configuração} \\
+        \midrule
+        Regressão Logística & 
+        C = 0,0012 \newline
+        Peso das classes = Nenhum \newline
+        Otimização = \texttt{liblinear} \newline
+        Tipo de penalidade = \texttt{l1} \\
+        \addlinespace[0.5em]
+        \midrule
+        Florestas Aleatórias (\textit{Random Forest}) & 
+        Número de estimadores = 506 \newline
+        Número máximo de atributos por divisão = \texttt{log2} \newline
+        Número mínimo de amostras para divisão = 4 \newline
+        Número mínimo de amostras por folha = 9 \newline
+        Profundidade máxima = 8 \\
+        \addlinespace[0.5em]
+        \midrule
+        \textit{XGBoost} & 
+        Número de estimadores = 676 \newline
+        Peso da classe positiva = 1 \newline
+        Profundidade máxima = 6 \newline
+        Taxa de aprendizagem = 0,005 \\
+        \bottomrule
+    \end{tabular}
+    \fonteTabela{Autoria própria (2026).}
+\end{quadro}
+
+ \section{Limiar}
+ O limiar corresponde ao valor utilizado como limite de decisão em modelos de classificação, permitindo converter as pontuações produzidas pelo modelo em uma classe prevista. Dessa forma, quando a pontuação estimada para uma instância é igual ou superior ao limiar estabelecido, ela é classificada como pertencente à classe positiva e caso contrário, é atribuída à classe negativa. \citeonline{geron2021}  explica que a escolha desse valor influencia diretamente o comportamento do classificador em relação à precisão e à sensibilidade. Em geral, a redução do limiar tende a aumentar a sensibilidade, uma vez que mais instâncias são classificadas como positivas, embora isso também possa elevar a quantidade de falsos positivos e, consequentemente, reduzir a precisão. De maneira inversa, o aumento do limiar tende a favorecer a precisão, em reduzir a sensibilidade.
+ 
+ Considerando que o objetivo deste trabalho é priorizar a identificação de estudantes em risco de abandono escolar, cenário em que o custo de um falso negativo supera a de um falso positivo, mas sem permitir uma geração excessiva de falsos positivos, estabeleceu-se metodologicamente o valor de 0,5 para a realização de experimentos iniciais. Para selecionar de forma objetiva o ponto de corte ótimo dentro dessa faixa, adotou-se a maximização do Escore F2, como critério de decisão, pois diferentemente do Escore F1, que atribui o mesmo peso à sensibilidade e precisão o Escore F2 confere peso maior a sensibilidade, dessa forma prioriza a captura da classe minoritária. 
+
+ \section{Resultado dos Modelos}
+ Após a conclusão do treinamento e da otimização dos modelos, considerando os limiares de classificação definidos, os procedimentos de validação cruzada e as estratégias de balanceamento aplicadas somente às partições de treinamento, realizou-se a avaliação final no conjunto de teste. Esse conjunto permaneceu isolado durante as etapas de treinamento, validação e ajuste dos modelos, sendo utilizado somente para avaliar seu desempenho em dados não observados. Os resultados obtidos são apresentados a seguir.
+
+ \subsection{Regressão Logística}
+A Regressão Logística foi adotada inicialmente como modelo de referência (\textit{baseline}) em razão de seu baixo custo computacional e elevada interpretabilidade. No primeiro experimento realizado via validação cruzada (\textit{out-of-fold}) com limiar padrão de 0,50, o algoritmo foi configurado como $C=0,1$, regularização L2 (\textit{penalty} = ``l2''), ponderação interna da classe (\textit{class\_weight} = ``balanced'') e reamostragem \textit{SMOTEN} (\textit{sampling\_strategy}=0,6). Sob essa configuração, o modelo apresentou comportamento permissivo na sinalização da classe positiva, embora tenha alcançado uma sensibilidade (\textit{recall}) de 60,92\% e AUC-ROC de 0,7623, sofreu com uma elevada geração de falsos alarmes, resultando em precisão de apenas 11,16\%, acurácia de 78,88\%, especificidade de 79,63\% e Escore F1 de 0,1887. Esse desequilíbrio ocorreu devido à aplicação de duas técnicas de balanceamento, a geração de amostras sintéticas (\textit{SMOTEN}) somada ao ajuste de pesos das classes (\textit{class\_weight}=``balanced''). Essa sobreposição superestimou a classe minoritária, levando o modelo a classificar um número excessivo de estudantes como casos de abandono.
+
+Para corrigir esse excesso de falsos positivos e aprimorar a relação de compromisso entre precisão e sensibilidade, aplicou-se a otimização de parâmetros via \textit{Random Search} (\textit{n\_iter}=10 em validação cruzada estratificada com 5 partições), deixando apenas o \textit{SMOTEN} atuar no balanceamento, e selecionou uma regularização L1 (Lasso) forte ($C=0,0012$, \textit{penalty}=``l1'', \textit{solver}=``liblinear''). Em modelos lineares, a penalização L1 atua como um mecanismo embutido de seleção de atributos, zerando os coeficientes de variáveis com baixo poder explicativo ou ruidosas e preservando apenas os preditores mais consistentes. Avaliada na validação cruzada sob o mesmo limiar de 0,50, a Regressão Logística otimizada elevou a especificidade para 89,00\% (209.862 verdadeiros negativos e 25.947 falsos positivos), impulsionando a acurácia para 87,34\%, a precisão para 15,48\% e o Escore F1 para 0,2341, com sensibilidade de 47,97\% (4.752 casos reais de abandono identificados).
+
+Na etapa seguinte, realizou-se a calibração do limiar de decisão (\textit{threshold tuning}) sobre as probabilidades \textit{out-of-fold} da validação cruzada por meio da curva \textit{Precision-Recall}. Foram mapeados dois cenários principais: o limiar de 0,6245 maximizou o \textit{F1-Score} (0,2527), elevando a precisão para 19,56\%, porém reduzindo a sensibilidade para 35,70\%; já o limiar de 0,4902 maximizou o \textit{F2-Score} (0,3383), mantendo a sensibilidade em 49,02\% com precisão de 15,11\%. A proximidade entre o limiar ótimo encontrado (0,4902) e o ponto de corte padrão (0,50) indica que as probabilidades estimadas pelo modelo otimizado já se encontravam bem calibradas. Em alinhamento com o objetivo preventivo da pesquisa, o limiar de 0,4902 foi fixado para a avaliação definitiva no conjunto de testes (\textit{hold-out}). A Tabela ~\ref{tab:evolucao_rl} consolida a evolução das métricas ao longo dessas etapas.
+\begin{table}[H]
+    \centering
+    \caption{Evolução do desempenho da Regressão Logística}
+    \label{tab:evolucao_rl}
+    \small
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Métrica} & \textbf{RL Base (Limiar 0,50)} & \textbf{RL Otimizado (Limiar 0,50)} & \textbf{RL Otimizado (Limiar 0,4902)} \\
+        \midrule
+        Acurácia       & 0,7888 & 0,8734 & 0,8683 \\
+        Precisão       & 0,1116 & 0,1548 & 0,1470 \\
+        Sensibilidade  & 0,6092 & 0,4797 & 0,4721 \\
+        Especificidade & 0,7963 & 0,8900 & 0,8849 \\
+        Escore F1 \textit{F1-Score}       & 0,1887 & 0,2341 & 0,2242 \\
+        AUC-ROC        & 0,7623 & 0,7563 & 0,7546 \\
+        AUC-PR         & 0,1661 & 0,1604 & 0,1581 \\
+        \bottomrule
+    \end{tabular}
+    \fonteTabela{Autoria própria (2026).}
+\end{table}
+
+\figuraABNT
+    {Matriz de Confusão da Regressão Logística Otimizada (Limiar 0,4902)}
+    {matriz_rl_otimizado}
+    {Imagens/resultados_discussoes/Matriz_Confusão_RL_Otimizada.png}
+    {0.7\textwidth}
+    {Autoria própria (2026).}
+
+    A análise da matriz de confusão, mostrada na Figura ~\ref{fig:matriz_rl_otimizado} no conjunto de teste inédito (61.429 estudantes) evidencia a aplicabilidade prática do modelo. A Regressão Logística classificou corretamente 52.169 alunos que permaneceram na escola (verdadeiros negativos, 88,49\% de especificidade) e identificou preventivamente 1.1169 dos 4.476 casos reais de abandono (verdadeiros positivos, com 47,21\% de sensibilidade), registrando 6.784 falsos positivos e 1.307 falsos negativos. Sob a ótica da gestão educacional e da busca ativa, esses números indicam que o modelo permite direcionar o acompanhamento preventivo a apenas 12,95\% da rede avaliada (7.953 estudantes sinalizados no total) e, ainda assim, alcançar quase metade de todos os casos efetivos de abandono. 
+
+    Por fim, a comparação entre os resultados da validação cruzada e do conjunto de teste confirma a estabilidade estatística e a ausência de sobreajuste (overfitting) do classificador. As métricas apresentam variações mínimas entre o treinamento e os dados inéditos, com AUC-ROC passando de 0,7563 para 0,7546 e AUC-PR de 0,1604 para 0,1581, demonstrando que a Regressão Logística regularizada generaliza adequadamente e mantém desempenho competitivo mesmo diante de algoritmos não lineares mais complexos. 
+
+    \subsection{Florestas Aleatórias (\textit{Random Forest})}
+    Conforme concluem \citeonline{blagus2010class}, em bases com desbalanceamento severo de classes, algoritmos de Aprendizado de Máquina aplicados em sua configuração padrão tendem a apresentar forte viés em direção à classe majoritária, comprometendo a identificação da classe de interesse. Esse comportamento foi identificado no conjunto de teste do SAEB, dada sua elevada volumetria e o severo desbalanceamento da variável-alvo. No experimento inicial (baseline) com limiar padrão de 0,50, o algoritmo Florestas Aleatórias (Random Forest) registrou acurácia de 84,69\% e especificidade de 86,09\%, evidenciando alto desempenho na classificação dos estudantes sem histórico de abandono. Além disso, ao analisar a classe positiva, o modelo obteve uma sensibilidade (\textit{recall}) de 51,33\%, precisão de 13,42\% e Escore F1 de 0,2128.
+    
+    Para otimizar o modelo, usaram-se os parâmetros do \textit{Random Search}. A melhor configuração identificada restringiu a complexidade individual das árvores para mitigar o sobreajuste (\textit{overfitting}), estabelecendo \textit{n\_estimators}=506, \textit{max\_depth}=8, \textit{min\_samples\_split}=4 e \textit{max\_features}=``log2''.
+
+    Na sequência, a calibração do limiar de decisão (threshold tuning) sobre as probabilidades evidenciou dois cenários principais: o limiar de 0,6229 maximizou o Escore F1 (0,2514), elevando a precisão para 19,29\%, porém reduzindo a sensibilidade para 36,28\%; já o limiar de 0,5106 maximizou o Escore F2(0,3297), mantendo a sensibilidade em 50,86\% com precisão de 13,70\%. Em alinhamento com o objetivo preventivo da pesquisa, adotou-se o limiar de 0,5106 para a avaliação no conjunto de teste (hold-out).
+    
+    \begin{table}[H]
+    \centering
+    \caption{Evolução do modelo Random Forest}
+    \label{tab:evolucao_rf}
+    \small
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Métrica} & \textbf{RF Base (Limiar 0,50)} & \textbf{RF Otimizado (Limiar 0,5106)} \\
+        \midrule
+        Acurácia       & 0,8469 & 0,8537 \\
+        Precisão       & 0,1342 & 0,1380 \\
+        Sensibilidade  & 0,5183 & 0,5012 \\
+        Especificidade & 0,8609 & 0,8686 \\
+        F1-Score       & 0,2128 & 0,2165 \\
+        AUC-ROC        & 0,7541 & 0,7541 \\
+        AUC-PR         & 0,1380 & 0,1380 \\
+        \bottomrule
+    \end{tabular}
+    \fonteTabela{Autoria própria (2026).}
+\end{table}
+
+    A análise comparativa no conjunto de teste revela que a otimização e a calibração de limiar reduziram ligeiramente a sensibilidade relação ao modelo de base (saltando de 51,83\% para 50,12\%), mas aumentou o Escore F1 (de 21,28\% para 21,65\%). Além do aumento na acurácia (85,37\%) e na especificidade (86,09\%), bem como da precisão (13,80\%). 
+
+    Observa-se ainda uma diferença entre os valores de AUC-ROC (0,7541) e PR-AUC (0,1380). Enquanto a AUC-ROC indica uma capacidade moderada de separação geral entre as classes, a PR-AUC evidencia a capacidade do modelo em manter a precisão ao tentar identificar mais casos da classe minoritária.  Como apontam \cite{he2009learning}, em bases severamente desbalanceadas o elevado volume de verdadeiros negativos mantém a taxa de falsos positivos baixa na curva ROC, oferecendo uma visão otimista que mascara a baixa precisão dos alertas gerados. Ainda assim, a estabilidade entre as métricas da validação cruzada e do conjunto de teste confirma a capacidade de generalização do modelo e a ausência de sobre ajuste. 
+
+    O comportamento das métricas pode ser investigado por meio da distribuição apresentada na matriz de confusão do modelo, conforme ilustrado na Figura ~\ref{fig:matriz_rf_padrao} e Figura \ref{fig:matriz_rf_otimizado}.
+
+\figuraABNT
+    {Matriz de Confusão do Random Forest Otimizado (Limiar padrão 0,50)}
+    {matriz_rf_padrao}
+    {Imagens/resultados_discussoes/Matriz_RF_Padrao.png}
+    {0.7\textwidth}
+    {Autoria própria (2026).}
+
+    Com o limiar padrão de 0,50, o modelo classificou corretamente 50.753 estudantes que não abandonaram a escola e gerou 8.200 falsos positivos. Na classe positiva, identificou 1.271 ocorrências reais de abandono (sensibilidade de 51,33\%) e deixou de detectar 1.205 casos, resultando em uma precisão de 13,42\%.
+    
+    Em seguida, o efeito da calibração do limiar para 0,5106, aprimorado pelo Escore-F2 (F2-Score), pode ser verificado na Figura \ref{fig:matriz_rf_otimizado}.
+
+    \figuraABNT
+    {Matriz de Confusão do Random Forest Otimizado (Limiar padrão 0,50)}
+    {matriz_rf_otimizado}
+    {Imagens/resultados_discussoes/Matriz_RF_Otimizado.png}
+    {0.7\textwidth}
+    {Autoria própria (2026).}
+
+    Os elementos da matriz de confusão reforçam as interpretações realizadas anteriormente. Na classe negativa, o modelo classificou corretamente 51.204 estudantes que não abandonaram a escola, gerando 7.749 falsos positivos, volume superior ao de verdadeiros positivos, o que explica diretamente a precisão de 13,80\%. Na classe positiva, o classificador identificou corretamente 1.241 ocorrências reais de abandono escolar, enquanto 1.235 casos não foram detectados. Ao comparar os dois limiares, nota-se que o ajuste de 0,50 para 0,5106 reduziu 451 falsos positivos ao custo de apenas 30 verdadeiros positivos a menos, elevando a precisão sem comprometer a capacidade do modelo de sinalizar metade dos casos reais de risco.
+
+    Os resultados e as limitações observadas no modelo podem ser explicados por fatores ligados ao funcionamento do algoritmo, às decisões metodológicas e às características da base de dados. Do ponto de vista da arquitetura, limitar a profundidade das árvores e o número de atributos avaliados em cada divisão foi essencial para evitar o sobreajuste, mas reduziu a capacidade do modelo de identificar padrões mais raros e específicos de abandono. Além disso, como o Florestas Aleatórias (Random Forest) combina previsões por meio da média de árvores independentes (bagging), sinais mais sutis da classe minoritária tendem a se diluir no resultado final, diferentemente de métodos sequenciais que se concentram esforço nos casos mais difíceis.
+
+    Outro fator relevante é a combinação de duas estratégias para lidar com o desbalanceamento, o \textit{SMOTEN} e a ponderação de classes. Embora essa abordagem tenha sido fundamental para elevar a sensibilidade, ela também desloca as probabilidades previstas em direção à classe positiva. Na prática isso aumenta o volume de falsos positivos entre estudantes com perfis parecidos, mantendo a precisão baixa.
+
+    Por fim, é preciso considerar a própria complexidade do abandono escolar. Trata-se de um fenômeno multifatorial, influenciado por questões que não estão presentes no questionário socioeconômico do SAEB, como fatores emocionais ou necessidades ligadas ao mercado de trabalho.  
+
+    \subsection{\textit{XGBoost}}
+    No modelo \textit{XGBoost}, após otimizar os parâmetros com o Random Search, observou-se uma acurácia de aproximadamente 89\% e uma especificidade de 91\%, indicando um desempenho satisfatório na classificação geral das amostras e, principalmente, na identificação dos verdadeiros negativos, ou seja, dos alunos que não abandonaram a escola. As demais métricas, incluindo aquelas com o limiar otimizado, são apresentadas na Tabela ~\ref{tab:metricas_xgb}.
+
+    \begin{table}[H]
+    \centering
+    \caption{Métricas do \textit{XGBoost}
+    \label{tab:metricas_xgb}
+    \small
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Métrica} & \textbf{Valor (Limiar = 0,50)} & \textbf{Valor (Limiar = 0,4178)} \\
+        \midrule
+        Acurácia       & 0,8961 & 0,8554 \\
+        Precisão       & 0,1740 & 0,1418 \\
+        Sensibilidade  & 0,4208 & 0,5121 \\
+        Especificidade & 0,9161 & 0,8698 \\
+        Escore \textit{F1-Score} & 0,2462 & 0,2221 \\
+        AUC-ROC        & 0,7568 & 0,7568 \\
+        AUC-PR         & 0,1519 & 0,1519 \\
+        \bottomrule
+    \end{tabular}
+    \fonteTabela{Autoria própria (2026).}
+\end{table}
+
+Contudo, ao analisar as métricas relacionadas à classe positiva, correspondente aos alunos que declararam ter abandonado a escola, observa-se um desempenho inferior. Com o limiar de 0,5, o modelo apresentou precisão de aproximadamente 17\%, sensibilidade de 42\% e F1 de 24\%. Esses resultados indicam que, entre as amostras classificadas como casos de abandono, apenas uma parcela coincide efetivamente a alunos que abandonaram a escola. Além disso, o modelo identificou aproximadamente 42\% dos casos reais de abandono, deixando de reconhecer a maior parte dessas ocorrências.
+
+Ao otimizar o limiar, percebe-se um aumento na sensibilidade, que passou a ser aproximadamente 51\%, detectando um pouco mais da metade dos casos positivos. Em contrapartida, houve uma pequena redução na precisão, que passou a ser próximo de 14\%, indicando um aumento da quantidade de falsos positivos nas classes positivas. A especificidade e acurácia também foram diminuídas, sendo cerca de 14\% e 85\%, respectivamente. O Escore F1 passou a ser aproximadamente 22\%, correspondendo ao maior peso atribuído a sensibilidade durante a otimização. Nesse cenário, o modelo tem mais capacidade para identificar alunos que declararam ter abandonado a escola, embora tenha sido em custo da identificação dos alunos que não possuem histórico de abandono relatado.
+
+Ao observar as métricas associadas a capacidade de discriminação de classes, percebe-se uma diferença entre os valores de AUC-ROC, de aproximadamente 75\%, e PR-AUC, de 15\%. A primeira indica que o modelo apresenta uma capacidade moderada de discriminação, considerando diferentes limiares de classificação. Entretanto, a PR-AUC evidencia um desempenho inferior na relação entre precisão e sensibilidade para a classe positiva minoritária.
+
+Essa diferença pode ser explicada considerando o desbalanceamento das classes, já que a AUC-ROC pode apresentar resultados aparentemente razoáveis mesmo quando o modelo possui dificuldades na identificação da classe minoritária. Por outro lado, a PR-AUC fornece uma perspectiva mais específica sobre o desempenho nessa classe, apresentando um cenário mais condizente com os valores vistos nas métricas de precisão e sensibilidade. Dessa forma, embora a AUC-ROC indique uma capacidade satisfatória de discriminação, a PR-AUC evidencia as limitações do modelo na identificação correta dos alunos que declararam ter abandonado a escola.
+
+Bem como, o comportamento mostrado pelas métricas pode ser investigado através dos valores de acertos e erros obtidos, conforme apresentado na Figura ~\ref{fig:matriz_xg_padrao} e ~\ref{fig:Matriz_XG_Otimizado}.
+
+\figuraABNT
+    {Matriz de Confusão da Regressão Logística Otimizada (Limiar 0,4902)}
+    {matriz_xg_padrao}
+    {Imagens/resultados_discussoes/Matriz_XG_Padrao.png}
+    {0.7\textwidth}
+    {Autoria própria (2026).}
+
+    \figuraABNT
+    {Matriz de Confusão da Regressão Logística Otimizada (Limiar 0,4902)}
+    {matriz_xg_otimizado}
+    {Imagens/resultados_discussoes/Matriz_XG_Otimizado.png}
+    {0.7\textwidth}
+    {Autoria própria (2026).}
+
+    Os elementos da matriz de confusão fortalecem as interpretações realizadas anteriormente. Em relação ao teste feito com o limiar padrão, observado na Figura ~\ref{fig:Matriz_XG_Otimizado} , constata-se uma elevada capacidade de identificação dos verdadeiros negativos, com 54.006 amostras classificadas corretamente. Todavia, embora a quantidade de falsos positivos seja inferior à de verdadeiros negativos, foram registradas 4947 classificações incorretas nessa categoria, número superior ao de verdadeiros positivos.
+
+    Em relação à classe positiva, o modelo identificou corretamente 1.042 amostras, enquanto 1.434 foram classificadas incorretamente como falsos negativos. Esse resultado demonstra que o modelo deixou de identificar a maior parte dos casos reais de abandono, reforçando a limitação observada na métrica de sensibilidade. Além disso, a quantidade de falsos positivos, superior à de verdadeiros positivos, contribui para a baixa precisão apresentada pelo modelo.
+
+    Quanto à avaliação realizada com o limiar otimizado, apresentada na Figura 37, nota-se o efeito do aumento da sensibilidade do modelo. Nesse cenário, foram classificados 7675 registros como falsos positivos, enquanto 51278 foram identificados corretamente como verdadeiros negativos, refletindo a redução da precisão observada previamente. Porém, o modelo identificou corretamente 1268 registros de abandono escolar, correspondentes aos verdadeiros positivos, enquanto 1.208 casos foram classificados incorretamente como falsos negativos. Dessa forma, o modelo passou a identificar pouco mais da metade dos casos positivos, apesar de ter um aumento nas classificações incorretas da classe negativa.
+
+    Portanto, a primeira matriz de confusão reforça a dificuldade do modelo em identificar adequadamente os alunos que declararam ter abandonado a escola, apesar do desempenho mais elevado na classificação daqueles que não apresentaram essa ocorrência. Ainda assim, a segunda matriz evidencia o aumento da capacidade de identificação da classe minoritária do modelo, em detrimento do desempenho na classificação da classe majoritária.
+
+    Diante desses resultados, pondera-se que embora o modelo com o limiar padrão apresente um bom desempenho na identificação dos alunos que não declararam histórico de abandono escolar, também demonstra limitações no reconhecimento daqueles que relataram essa ocorrência, ressaltando dificuldades na identificação dos padrões associados à classe positiva. Mas, com a otimização do limiar, o modelo mitiga essa limitação, apesar do menor desempenho de identificação da classe negativa. Então, optou-se por utilizar o modelo com o limiar otimizado, considerando sua maior sensibilidade na identificação da classe minoritária, aspecto priorizado neste estudo.
+
+    Os resultados obtidos podem estar relacionados a diferentes decisões metodológicos, alguns aspectos do funcionamento do algoritmo e características do conjunto de dados e, com isso, foram feitas algumas hipóteses. Uma das possíveis influências está no desbalanceamento das classes. Embora o XGBoost possua recursos para esse cenário, a estratégia de balanceamento usada, baseada na geração de registros artificiais, pode ter influenciado o processo de aprendizado. Isso porque as novas amostras produzidas pelo método de balanceamento não necessariamente representam todos os padrões e particularidades dos perfis reais de abandono escolar, podendo ter afetado a capacidade de generalização do modelo.
+
+    Outra possibilidade está relacionada às estratégias utilizadas no tratamento dos valores ausentes. A aplicação de diferentes técnicas de imputação, como a imputação por semelhança em determinadas variáveis e pela moda em outras, pode ter provocado alterações nas distribuições originais e nas relações entre as variáveis. Em particular, a imputação pela moda pode ter aumentado artificialmente a frequência de determinadas categorias, enquanto as demais estratégias também estão sujeitas a incertezas na representação dos valores originalmente ausentes. Essas alterações podem ter influenciado os padrões utilizados pelo modelo durante o treinamento.
+
+    E também, as escolhas realizadas na codificação das variáveis categóricas podem ter contribuído para as dificuldades de classificação. Em determinadas variáveis, categorias que não apresentam uma relação de ordem, como a opção "Não sei" da variável Escolaridade da Mãe, podem ter recebido representações numéricas que introduzem relações artificiais entre as categorias. Essa característica pode dificultar a identificação de padrões adequados, uma vez que a representação numérica nem sempre corresponde à natureza semântica das informações.
+
+    Se considerarmos aspectos do funcionamento do algoritmo, ele prioriza a minimização da função de perda configurada durante o treinamento. Nesse sentido, não necessariamente constrói um modelo direcionado à otimização de uma métrica de avaliação específica, mas busca aprimorar iterativamente as previsões por meio da construção sequencial de árvores de decisão. Assim, embora possa apresentar boa capacidade de discriminação entre as classes, refletida em métricas como AUC-ROC, isso não garante resultados igualmente satisfatórios na classificação da classe minoritária. Esse comportamento pode estar relacionado à distribuição das probabilidades atribuídas às observações e ao limiar de decisão adotado, que influencia diretamente o equilíbrio entre falsos positivos e falsos negativos.
+
+    Por fim, a diferença de tipos e a complexidade das variáveis presentes no conjunto de dados também podem ter influenciado o processo de aprendizado. A presença de variáveis nominais, ordinais categóricas e numéricas exigem tratamentos na representação e no pré-processamento, para evitar a introdução de relações artificiais entre categorias e a perda de informações relevantes. Logo, esses aspectos constituem possíveis fatores associados às dificuldades do modelo na identificação dos alunos que declararam ter abandonado a escola.
+
+    \section{Comparação de desempenho}
+    A comparação entre os modelos tem por objetivo analisar o desempenho obtido e determinar aquele que possui a melhor capacidade preditiva para a classe minoritária, atentando-se aos possíveis impactos causados pela ocorrência de falsos positivos. Considerando isso, além da sensibilidade na identificação dos registros associados ao abandono escolar, são consideradas a precisão, a especificidade e a capacidade de discriminação entre as classes, bem como as limitações observadas em cada modelo.
+
+    Para isso, selecionou-se as métricas obtidas na avaliação final no conjunto de teste após a otimização dos parâmetros e do limiar. Essa escolha foi baseada no foco da configuração dos modelos, que prioriza a sensibilidade, sem desconsiderar a necessidade de controlar os falsos positivos e falso negativos. Os resultados comparativos são mostrados na Tabela ~\ref{tab:comparativo_modelos}.
+    \begin{table}[H]
+    \centering
+    \caption{Comparativo entre os modelos}
+    \label{tab:comparativo_modelos}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccccc}
+        \toprule
+        \textbf{Modelo} & \textbf{Acurácia} & \textbf{Precisão} & \textbf{Sensibilidade} & \textbf{Especificidade} & \textbf{F1-Score} & \textbf{AUC-ROC} & \textbf{AUC-PR} \\
+        \midrule
+        Regressão Logística & 0,8683 & 0,1470 & 0,4721 & 0,8849 & 0,2242 & 0,7546 & 0,1581 \\
+        Random Forest       & 0,8537 & 0,1380 & 0,5012 & 0,8686 & 0,2165 & 0,7541 & 0,1380 \\
+        XGBoost             & 0,8554 & 0,1418 & 0,5121 & 0,8698 & 0,2221 & 0,7568 & 0,1519 \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \fonteTabela{Autoria própria (2026).}
+\end{table}
+
+Como a Regressão Logística foi definida como baseline neste trabalho, primeiramente, avaliam-se suas métricas par a par com os demais modelos.
+
+\subsection{Regressão Logística e Florestas Aleatórias (\textit{Random Forest})}
+
+Em relação ao Florestas Aleatórias (\textit{Random Forest}), a Regressão Logística evidenciou um melhor desempenho, ao superar o outro modelo em praticamente todas as métricas, embora ambos registrem resultados muito próximos na AUC-ROC. No aspecto de discriminação entre as classes, os dois alcançaram cerca de 75\%. Já na \textit{AUC-PR}, a Regressão Logística demonstrou uma relação ligeiramente mais favorável entre precisão e sensibilidade ao longo de diferentes limiares, com aproximadamente 16\%, contra 14\% do modelo de \textit{bagging}.
+
+O algoritmo Florestas Aleatórias obteve desempenho inferior na identificação da classe negativa, com aproximadamente 87\% de especificidade, contra 88\% do modelo linear, resultando em uma maior taxa de falsos positivos. Em contrapartida, alcançou maior sensibilidade, ao detectar corretamente cerca de 50\% dos registros positivos, enquanto a Regressão Logística atingiu aproximadamente 47\%. Contudo, também exibiu menor precisão, com cerca de 14\%, contra 15\% da outra abordagem. Esses resultados refletem-se na acurácia, com aproximadamente 87\% para a Regressão Logística e 85\% para o Florestas Aleatórias, e no F1-Score, com 22\% e 21\%, respectivamente.
+
+Logo, a Regressão Logística supera o Florestas Aleatórias na identificação da classe negativa, na precisão das previsões positivas, na acurácia e no equilíbrio entre precisão e sensibilidade. Porém, apresenta desempenho inferior na identificação correta da classe positiva.
+

@@ -1,5 +1,5 @@
 \chapter{ANÁLISE EXPLORATÓRIA DOS DADOS}
-Essa seção tem como objetivo abordar detalhes e realizar uma análise exploratória do conjunto de dados coletados para o treinamento dos modelos de predição de evasão, com base nas variáveis selecionados e nos fatores de riscos investigados.
+Essa seção tem como objetivo abordar detalhes e realizar uma análise exploratória do conjunto de dados coletados para o treinamento dos modelos de predição de abandono, com base nas variáveis selecionados e nos fatores de riscos investigados. A análise é realizada nos dados brutos, antes da aplicação de procedimentos de pré-processamento ou de quaisquer modificações no conjunto de dados.
 
 \section{Volumetria}
 A base de dados coletada é composta por registros anônimos, identificados
@@ -29,50 +29,19 @@ O conjunto possui, no total, 2.091.337 registros com 117 colunas de dados coleta
     \end{threeparttable}
 \end{table}
 
-\section{Filtragem Amostral e Pré-processamento}
-Após delimitar o conjunto de dados apenas para instituições públicas, o agrupamento passou a contar com 2.034.837 registros e, restringindo essas informações apenas para o estado de São Paulo, há 540.962 registros, entre eles 235.522 com ao menos um valor nulo.
+Ao delimitar o conjunto de dados apenas para instituições públicas, o agrupamento passou a contar com 2.034.837 registros e, restringindo essas informações apenas para o estado de São Paulo, há 540.962 registros, entre eles 235.522 com ao menos um valor ausente.
 
-Na etapa de qualidade dos dados, realizou-se um mapeamento direcionado e
-restrito ao escopo das variáveis. O objetivo consistiu em quantificar o volume real de
-dados ausentes (\textit{Missing Data}), considerando tanto as lacunas sistêmicas quanto as omissões textuais brutas provenientes dos microdados originais, para delimitar a necessidade de tratamento corretivo.
+\subsection{Variáveis do conjunto}
+As variáveis no conjunto de dados são, predominantemente categóricas, sendo relacionadas aos aspectos dos estudantes, como questões de posse de bens domiciliares, gestão de tempo e escolaridade dos responsáveis. Além disso, há questões referentes à trajetória escolar e à percepção dos estudantes sobre o ambiente educacional, incluindo o histórico de reprovação e abandono escolar, o meio de transporte utilizado para chegar à escola e a idade de ingresso no sistema de ensino. As demais variáveis estão relacionadas ao ambiente em que convivem, como questões relacionadas aos comportamentos dos professores e dos responsáveis.
 
-Para facilitar a interpretação do fenômeno, os códigos brutos do questionário do SAEB foram traduzidos para nomenclaturas equivalentes. A Figura ~\ref{fig:dados_ausentes_dataset} ilustra, em ordem decrescente, o percentual de preenchimentos nulos identificados no conjunto
-selecionado.
+As variáveis categóricas numéricas, que podem ser ordinais ou nominais, caracterizam, por exemplo, nível socioeconômico, categoria de ensino e informações referentes à localização da escola.
 
-\figuraABNT
-{Volume de dados ausentes por variável selecionada}
-{dados_ausentes_dataset}
-{Imagens/resultados_iniciais/volume_dados_ausentes.png}
-{1\textwidth}
-{Autoria Própria (2026).}
+Por fim, as variáveis numéricas medem a proficiência do aluno nas disciplinas de Português e Matemática na escala definida pelo SAEB.
 
-
-Conforme observado na Figura ~\ref{fig:dados_ausentes_dataset}, o comportamento das omissões varia de
-forma acentuada entre os atributos. Variáveis como tempo de viagem, tempo de
-trabalho em casa, tempo de trabalho fora e escolaridade do pai figuram como as mais
-críticas, concentrando as maiores taxas de dados faltantes.
-
-O tratamento de dados ausentes por meio de substituição é uma alternativa
-para preservar a representatividade amostral sem distorcer as distribuições originais
-\cite{hair2009analise}. Em alinhamento com as melhores práticas de pré-processamento 
-para Aprendizado de Máquina \cite{geron2021}, adotou-se a imputação pela moda para os atributos categóricos e pela mediana para os atributos numéricos. Essa estratégia garante a integridade estrutural e a homogeneidade da
-base de dados final de maneira robusta à presença de valores atípicos e assimetrias, viabilizando o treinamento eficaz dos algoritmos preditivos.
-
-\section{Distribuição de variáveis no conjunto de dados}
-\subsection{Balanceamento}
-Os dados da Figura ~\ref{fig:balanceamento_dataset} demonstram que a maioria da amostra compõe o estrato
-de alunos que indicam nunca ter interrompido os estudos, enquanto os grupos de risco que relatam ter abandonado a escola uma única vez ou de forma recorrente em duas ou mais oportunidades representam a minoria no conjunto de dados, evidenciando, assim, um cenário de desbalanceamento de classes.
-
-\figuraABNT
-{Distribuição volumétrica de abandono escolar}
-{balanceamento_dataset}
-{Imagens/resultados_iniciais/balanceamento_dataset.png}
-{0.8\textwidth}
-{Autoria Própria (2026).}
-
+\section{Distribuição das variáveis no conjunto de dados}
+A observação da distribuição das variáveis permite caracterizar a população que compõe a amostra, identificando a frequência e a proporção de cada categoria, bem como possíveis desequilíbrios na distribuição dos dados.
 \subsection{Gênero}
-A Figura ~\ref{fig:distro_genero_dataset} apresenta uma distribuição equilibrada entre estudantes que se
-identificam como masculino e feminino. Contudo, ressalta a grandeza de registros não preenchidos, podendo limitar análises profundas envolvendo essa variável.
+A Figura ~\ref{fig:distro_genero_dataset} apresenta uma distribuição equilibrada entre estudantes que se identificam como masculino e feminino, com ambos tendo cerca de 29\% de preenchimento. Contudo, ressalta a grandeza de registros não preenchidos, com 40,7%, podendo limitar análises profundas envolvendo essa variável.
 
 \figuraABNT
 {Distribuição de gêneros no conjunto de dados}
@@ -81,11 +50,8 @@ identificam como masculino e feminino. Contudo, ressalta a grandeza de registros
 {1\textwidth}
 {Autoria Própria (2026).}
 
-\subsection{Idade dos estudantes}
-A distribuição etária dos estudantes está concentrada principalmente entre os
-17 e 18 anos, conforme a Figura \ref{fig:distro_idade_dataset}, evidenciando que a base é composta,
-principalmente, por alunos com idade fora da defasagem idade-série. Estudantes com
-mais de 18 anos são uma parcela reduzida no conjunto de dados.
+\subsubsection{Idade dos estudantes}
+A distribuição etária dos estudantes está concentrada principalmente entre os 17 e 18 anos que, conforme a Figura  \ref{fig:distro_idade_dataset}, correspondem em conjunto a 56\% das amostras do conjunto. Esse resultado indica que a base é composta, principalmente, por alunos com a idade compatível com a série cursada. Já os estudantes com mais de 18 anos são uma parcela reduzida do conjunto, correspondendo a 3,2\% dos registros.
 
 \figuraABNT
 {Distribuição da idade dos estudantes no conjunto de dados}
@@ -94,7 +60,7 @@ mais de 18 anos são uma parcela reduzida no conjunto de dados.
 {1\textwidth}
 {Autoria Própria (2026).}
 
-\subsection{Nível socioeconômico}
+\subsubsection{Nível socioeconômico}
 O nível socioeconômico dos estudantes é definido a partir das respostas do
 questionário nas questões relativas à posse de bens domiciliares e à escolaridade dos responsáveis. A Figura \ref{fig:distro_nivelsocio_dataset} mostra que a base é constituída, em 43,5\%, por estudantes do nível I, o mais baixo da escala socioeconômica. Enquanto os níveis IV, V e VI compõem, em conjunto, 38,3\%, ilustrando um desequilíbrio na distribuição dos níveis
 socioeconômicos da amostra.
@@ -107,37 +73,16 @@ Para apoiar a análise do perfil de vulnerabilidade dos estudantes, este estudo 
 {Imagens/resultados_iniciais/distribuicaoNivelSocio.png}
 {1\textwidth}
 {Autoria Própria (2026).}
+Após delimitar o conjunto de dados apenas para instituições públicas, o agrupamento passou a contar com 2.034.837 registros e, restringindo essas informações apenas para o estado de São Paulo, há 540.962 registros, entre eles 235.522 com ao menos um valor nulo.
+
 
 \section{Correlações entre as variáveis}
-A análise exploratória inicial teve como objetivo mapear as características
-volumétricas da base de dados tratada, estabelecendo uma visão inicial acerca do
-comportamento das variáveis antes do treinamento dos algoritmos preditivos.
-Inicialmente, foi realizado um estudo acerca da variável-alvo e da incidência de registros nulos no \textit{dataset}.
+A análise exploratória inicial teve como objetivo mapear as características volumétricas da base de dados tratada, estabelecendo uma visão inicial acerca do comportamento das variáveis antes do pré-processamento e treinamento dos algoritmos preditivos. Em seguida, foi realizado um estudo acerca das relações entre as variáveis selecionadas, a fim de investigar o quanto elas podem fornecer de informações entre elas às outras e medir sua força de associação. Com isso, foi calculada a relação entre as variáveis selecionadas por meio da medida de associação V de Cramér e da Informação Mútua
 
-\subsection{Relação entre variáveis}
-As variáveis no conjunto de dados são, em sua maioria, categóricas, muitas
-delas relacionadas aos aspectos dos estudantes, como questões de posse de bens domiciliares, gestão de tempo e escolaridade dos responsáveis. Além disso, há questões da trajetória acadêmica, como reprovação, abandono escolar, meio de locomoção até o local e idade de ingresso na escola. Demais variáveis estão relacionadas ao ambiente em que convivem, como questões relacionadas aos comportamentos dos professores e dos responsáveis.
+\subsection{Medidas de assosiação}
+As medidas de associação calculadas para as variáveis categóricas evidenciaram relações entre características acadêmicas, socioeconômicas e comportamentais dos estudantes, conforme mostrado na Figura \ref{fig:matriz_associacao_dataset}.  Entre os resultados, destacam-se as associações entre motivação e interesse pelo ensino, com V de Cramér de 0,60, e entre reprovação e abandono escolar, com valor de 0,52. Também foram observadas relações entre a idade dos estudantes e a reprovação, com 0,57, bem como entre a idade dos alunos e o afastamento das escolas, com 0,48. A idade de ingresso na escola apresentou associação de 0,49 com o fenômeno, indicando uma relação entre o início mais tardio da trajetória escolar e a ocorrência desse evento.
 
-As variáveis categóricas, que podem ser ordinais ou nominais, caracterizam,
-por exemplo, nível socioeconômico, categoria de ensino e informações referentes à
-localização da escola.
-
-Por fim, as variáveis numéricas medem a proficiência do aluno nas disciplinas
-de Português e Matemática na escala definida pelo SAEB.
-
-Com isso, foi calculada a relação entre as variáveis selecionadas por meio da
-medida de associação V de Cramér e da Informação Mútua.
-
-\subsection{Medida de associação}
-Para quantificar e compreender a interdependência entre os fatores mapeados
-no conjunto de dados, foram empregadas medidas de associação. Na estatística
-aplicada a dados não métricos, essas medidas servem para avaliar a força e a direção do relacionamento entre duas ou mais variáveis categóricas \cite{hair2009analise}. Permitem identificar padrões de comportamento conjunto, revelando, por exemplo, se a presença de um fator aumenta significativamente a probabilidade de ocorrência de
-outro dentro da amostra analisada.
-
-As medidas de associação calculadas para as variáveis categóricas evidenciaram relações importantes entre características acadêmicas, familiares e
-comportamentais dos estudantes, conforme mostrado pela Figura \ref{fig:matriz_associacao_dataset}. Foram observadas associações entre motivação e interesse pelo ensino, entre reprovação e
-abandono escolar, bem como entre a idade do aluno, a idade de ingresso na escola e
-a ocorrência de abandono. Além disso, verificou-se que o incentivo dos responsáveis para estudar e comparecer às aulas está relacionado ao desempenho e à permanência escolar. Também se destacaram associações envolvendo a gestão do tempo dos estudantes, especialmente em relação aos afazeres domésticos, ao trabalho fora de casa e ao tempo dedicado ao lazer e aos estudos, fatores que se mostraram relacionados à reprovação e ao abandono escolar.
+Além disso, as variáveis referentes ao incentivo dos responsáveis para estudar e comparecer às aulas apresentaram associações com registros que relataram o acontecimento, ao verificar que ambas possuem valores de 0,46. No que se refere à gestão do tempo, observaram-se relações entre as variáveis relacionadas aos estudos, ao trabalho e ao lazer e os indicadores de reprovação e abandono, com valores de associação próximos a 0,49. Em conjunto, esses resultados evidenciam a presença de relações entre diferentes perspectivas da vida dos estudantes e sua trajetória escolar, reforçando a natureza multifatorial do problema.
 
 \figuraABNT
 {Matriz de associação - Cramér´s V}
@@ -147,9 +92,9 @@ a ocorrência de abandono. Além disso, verificou-se que o incentivo dos respons
 {Autoria Própria (2026).}
 
 \subsection{Informação mútua}
-o calcular a Informação Mútua entre as variáveis categóricas, ordinais e
-nominais, foi possível identificar o grau de dependência entre elas, sendo possível analisar quanto uma variável fornece informações sobre outra e, portanto, mantém um grau de relação. A Figura ~\ref{fig:mutual_information_dataset} destaca a relação entre reprovação, idade em que o
-estudante iniciou os estudos na escola, abandono escolar, tempo para lazer, trabalho e estudo com o nível socioeconômico.
+Ao calcular a Informação Mútua entre as variáveis categóricas, ordinais e nominais, permitiu investigar o grau de dependência estatística entre elas, identificando quanto a informação de uma variável contribui para a redução da incerteza sobre outra. A Figura ~\ref{fig:mutual_information_dataset} destaca as relações entre o nível socioeconômico e diferentes características da trajetória escolar e do cotidiano dos estudantes. Entre os maiores valores observados, encontram-se as associações com o tempo dedicado aos estudos fora de casa e ao lazer, ambas com Informação Mútua de 0,62, seguidas pela reprovação e pelo tempo de trabalho fora de casa, com valores de 0,61. O abandono escolar e a idade de ingresso na escola também apresentaram valores expressivos, ambos de 0,60.
+
+Esses resultados indicam que as variáveis relacionadas à trajetória acadêmica e à gestão do tempo apresentam dependência estatística em relação ao nível socioeconômico dos estudantes, sugerindo que essas variáveis compartilham informações relevantes sobre o contexto socioeconômico. Em contrapartida, a categoria de ensino apresentou valores de Informação Mútua significativamente inferiores, entre 0,01 e 0,02, indicando uma menor dependência estatística em relação às demais variáveis analisadas.
 
 \figuraABNT
 {Informação mútua entre as variáveis selecionadas}
@@ -160,8 +105,7 @@ estudante iniciou os estudos na escola, abandono escolar, tempo para lazer, trab
 
 \section{Relação das variáveis com a variável-alvo}
 \subsection{Idade}
-A Figura ~\ref{fig:idade_abandono_dataset} mostra a relação entre as idades dos estudantes com o abandono
-escolar. Verifica-se uma tendência, principalmente, entre os alunos de 18 e 19 anos. Esse comportamento pode estar relacionado com fatores de atraso escolar, resultando na defasagem idade-série, motivação educacional, ocasionando falta de interesse, e a necessidade de geração de renda \cite{batista2009evasao,queiroz2006evasao}.
+A Figura ~\ref{fig:idade_abandono_dataset} mostra a relação entre as idades dos estudantes com o abandono escolar. Verifica-se tendência de maior abandono entre os alunos com ao menos 20 anos. Em cenários que os estudantes possuem 21 anos ou mais, 52,9\% já declararam ter deixado de frequentar o ambiente escolar, havendo um destaque da presença do evento nessa faixa etária. Esse comportamento pode estar relacionado com fatores de atraso escolar, resultando na defasagem idade-série, motivação educacional, ocasionando falta de interesse, e a necessidade de geração de renda \cite{batista2009evasao}.
 
 \figuraABNT
 {Relação entre idade e abandono}
@@ -171,9 +115,7 @@ escolar. Verifica-se uma tendência, principalmente, entre os alunos de 18 e 19 
 {Autoria Própria (2026).}
 
 \subsection{Tempo de viagem até a escola}
-Nota-se uma relação entre o tempo de deslocamento até a instituição de ensino
-e a evasão escolar. Conforme ilustrado na Figura ~\ref{fig:tempo_viagem_abandono}, estudantes com maiores tempos de transporte apresentaram índices mais elevados de evasão. Esse comportamento sugere que trajetos mais longos podem representar um fator associado ao abandono
-escolar.
+Nota-se uma relação entre o tempo de deslocamento até a instituição de ensino e a existência de registros do acontecimento. Conforme ilustrado na Figura ~\ref{fig:tempo_viagem_abandono}, estudantes que levam mais de uma hora para chegar à escola apresentaram a maior proporção de relatos de abandono, correspondendo a 5,4\% das observações nessa situação. Esse comportamento sugere que trajetos mais longos podem representar um fator que possua alguma relação com o fenômeno.
 
 \figuraABNT
 {Relação entre tempo de viagem e abandono}
@@ -183,10 +125,7 @@ escolar.
 {Autoria Própria (2026).}
 
 \subsection{Com que idade entrou na escola}
-A Figura ~\ref{fig:idade_ingresso_abandono_dataset} evidência maiores taxas de evasão em estudantes que iniciaram
-os estudos em idades superiores a 7 anos. Esses dados indicam que, quanto mais tardiamente o aluno tem acesso às instituições de ensino, mais dificuldades ele apresenta em seu percurso acadêmico. Embora os dados analisados não permitam
-identificar as causas dessa relação, fatores como adaptação ao ambiente e
-defasagem idade-série pode contribuir para esse fenômeno.
+Em relação à idade de ingresso na escola, a ~\ref{fig:idade_ingresso_abandono_dataset} evidencia uma maior taxa de ocorrência de relatos entre os estudantes que iniciaram os estudos após os 7 anos de idade, atingindo 9,2\% dos casos dessa categoria. Esse cenário sugere uma possível associação entre o ingresso tardio na educação e o histórico de abandono escolar. Embora os dados analisados não permitam identificar as causas dessa relação, fatores como dificuldades de adaptação ao ambiente escolar e defasagem idade-série podem estar relacionados ao fenômeno.
 
 \figuraABNT
 {Relação entre a idade de ingresso e o abandono}
@@ -196,9 +135,7 @@ defasagem idade-série pode contribuir para esse fenômeno.
 {Autoria Própria (2026).}
 
 \subsection{Reprovação}
-A reprovação é um dos comportamentos que possui mais associação com a
-evasão escolar. A Figura ~\ref{fig:reprovacao_abandono} apresenta maiores índices de evasão entre estudantes com histórico de reprovação. Uma possível explicação para esse resultado é que a repetência pode contribuir para a defasagem idade-série e para a perda de vínculo e falta de interesse com o ambiente escolar.
-
+A reprovação é um dos comportamentos que aparenta possuir mais associação com o abandono escolar. A Figura ~\ref{fig:reprovacao_abandono} apresenta maiores índices de abandono entre estudantes com histórico de reprovação Entre aqueles que reprovaram pelo menos duas vezes, 29,7\% declararam já ter abandonado a escola, enquanto, entre os que reprovaram apenas uma vez, esse percentual foi de 17\%. Uma possível explicação para esse resultado é que a repetência pode contribuir para a defasagem idade-série e para a perda de vínculo e falta de interesse com o ambiente escolar.
 \figuraABNT
 {Relação entre reprovação e abandono}
 {reprovacao_abandono}
@@ -207,14 +144,11 @@ evasão escolar. A Figura ~\ref{fig:reprovacao_abandono} apresenta maiores índi
 {Autoria Própria (2026).}
 
 \subsection{Gestão do tempo}
-A Figura ~\ref{fig:tempoTrabalhoFora_abandono} mostra uma tendência de aumento da evasão escolar entre
-estudantes que dedicam mais tempo ao trabalho fora de casa, enquanto a Figura ~\ref{fig:tempoEstudoForaEscola_abandono} indica uma predisposição à permanência quanto maior for o tempo dedicado aos estudos fora do ambiente escolar. Esse comportamento pode estar associado à maior disponibilidade de tempo para atividades relacionadas aos estudos, como realização de tarefas, revisão de conteúdos e participação em atividades complementares, o que
-pode facilitar o percurso acadêmico.
+A disponibilidade de tempo entre os estudantes mostra-se como outro aspecto que pode influenciar nesse acontecimento. Nesse sentido, a Figura ~\ref{fig:tempoTrabalhoFora_abandono} mostra uma tendência de aumento do evento entre estudantes que dedicam mais tempo ao trabalho fora de casa, ao observar cerca de 4\% de casos entre as diferentes faixas de dedicação. Enquanto a  Figura ~\ref{fig:tempoEstudoForaEscola_abandono} indica uma predisposição à permanência quanto maior for o tempo dedicado aos estudos fora do ambiente escolar. Entre os estudantes que reservam algum tempo para essas atividades, aproximadamente 95\% não relataram experiências anteriores de abandono. Esse comportamento pode estar associado à maior disponibilidade de tempo para atividades relacionadas aos estudos, como realização de tarefas, revisão de conteúdos e participação em atividades complementares, o que pode facilitar o percurso acadêmico.
 
-Esse acontecimento pode ser analisado em conjunto com o nível socioeconômico dos estudantes. Conforme a Figura ~\ref{fig:nivelSocio_abandono}, quanto maior o nível, menor foi a taxa de evasão. O fenômeno pode estar relacionado às condições socioeconômicas menos favorecidas, resultando na necessidade de conciliar os estudos com atividades trabalhistas, reduzindo o tempo disponível para dedicação acadêmica e impactando o rendimento escolar.
+Esses resultados podem ser analisados em conjunto com o nível socioeconômico dos estudantes. Conforme apresentado na Figura \ref{fig:nivelSocio_abandono}, observa-se uma tendência de redução dos relatos à medida que o nível socioeconômico aumenta. Nos níveis V a VIII, aproximadamente 96\% dos estudantes não relataram ter algum histórico, enquanto nos níveis I a IV essa proporção se mostrou ligeiramente inferior. Esse resultado pode estar relacionado às condições socioeconômicas menos favorecidas, resultando na necessidade de conciliar os estudos com atividades trabalhistas, reduzindo o tempo disponível para dedicação acadêmica e impactando o rendimento escolar.
 
-Além disso, um maior envolvimento com os estudos pode refletir níveis mais
-elevados de engajamento e comprometimento com a vida escolar, fatores frequentemente relacionados à permanência na instituição.
+Além disso, um maior envolvimento com os estudos pode refletir níveis mais elevados de engajamento e comprometimento com a vida escolar, fatores frequentemente relacionados à permanência na instituição.
 
 \figuraABNT
 {Relação entre o tempo de trabalho fora de casa e o abandono}
@@ -238,26 +172,10 @@ elevados de engajamento e comprometimento com a vida escolar, fatores frequentem
 {Autoria Própria (2026).}
 
 \section{Consideração sobre a Análise Exploratória}
-Os resultados obtidos na análise exploratória mostraram padrões e fatores
-associados à evasão escolar. Bem como, descreveram algumas características da
-população contida no \textit{dataset}.
+Os resultados obtidos na análise exploratória permitiram identificar possíveis padrões e fatores associados ao abandono escolar, além de caracterizar a população representada na base de dados. As relações observadas entre as variáveis também fornecem indícios sobre quais características podem apresentar maior relevância durante o processo de generalização dos modelos, contribuindo para a compreensão de seus comportamentos.
 
-Além disso foram observados o desbalanceamento entre as classes e valores ausentes nos registros, evidenciado a necessidade de aplicação de técnicas de balanceamento e de tratamento de dados fal
+Entretanto, também foi observada uma predominância de estudantes sem histórico autorrelatado de abandono em relação àqueles que declararam já ter vivenciado essa situação. Essa diferença foi identificada na maioria das variáveis analisadas, embora algumas situações, como o histórico de reprovação, apresentem comportamentos distintos. Esse cenário evidencia uma possível limitação para a construção dos modelos, uma vez que a menor representatividade da classe positiva pode dificultar a identificação de padrões e comprometer a capacidade de reconhecer corretamente esses casos.
 
-Com base nas condições observadas, constatou-se que é possível realizar a
-seleção e avaliação de algoritmos de classificação para alunos em situação de evasão escolar, comparando seu desempenho através de métricas apropriadas. Além disso, torna-se possível identificar variáveis com maior potencial preditivo para a construção do modelo, como a idade, reprovação e nível socioeconômico, bem como o desenvolvimento das próximas etapas do processo de mineração de dados.tantes, respectivamente. 
-
-\section{Aplicação e Avaliação dos Modelos}
-\subsection{Regressão Logística}
-\subsection{Florestas Aleatórias (\textit{Random Forest})}
-Devido à magnitude da base de dados do SAEB (aproximadamente 245 mil registos) e ao desbalanceamento severo da variável-alvo (onde a evasão escolar representa apenas cerca de 4\% da amostra), a aplicação de algoritmos de Aprendizado de Máquina (\textit{Machine Learning}) sem restrições leva à sobreposição do modelo à classe majoritária \cite{blagus2010class}. Para garantir a utilidade prática do preditor em sistemas de alerta precoce , onde o custo de não identificar um aluno em risco (Falso Negativo) é substancialmente superior ao de gerar um alerta falso (Falso Positivo), a modelagem priorizou a otimização da métrica de Recall (Sensibilidade) \cite{lee2019machine}.
-
-O algoritmo Florestas Aleatórias (\textit{Random Forest}) foi calibrado com 300 árvores (\verb|n_estimators=300|) para garantir estabilidade preditiva e elaborado com técnicas de poda (\textit{pruning}) para mitigar o sobreajuste \textit{(overfitting)}. Sem a aplicação de limites, o modelo tenderia a criar ramificações infinitas para memorizar respostas atípicas do questionário. Assim, limitou-se a profundidade máxima das árvores (\verb|max_depth=12|) e definiu-se um mínimo de instâncias para a divisão interna de nós (\verb|min_samples_split=10|) e para a consolidação das folhas finais (\verb|min_samples_leaf=5|). O sorteio de subconjuntos de variáveis em cada quebra (\verb|max_features="sqrt"|) assegurou a descorrelação entre as árvores, forçando o algoritmo a identificar padrões socioeconómicos latentes além dos preditores mais óbvios, como o histórico de reprovação.
-
-No primeiro experimento, implementou-se uma estratégia de superamostragem sintética (SMOTEN) com uma taxa de 0.6 (\verb|sampling_strategy=0.6|), conjugada com o balanceamento interno de pesos do algoritmo (\verb|class_weight="balanced"|). Esta abordagem revelou-se demasiado conservadora: embora tenha mantido uma Acurácia de 84,5\% e Especificidade de 86,3\%, o Recall situou-se em apenas 42,2\%. O modelo demonstrou alta capacidade de reconhecer alunos que permaneceriam na escola, mas foi cauteloso em sinalizar a evasão.
-
-\subsection{XGBoost}
-\subsection{Comparação de desempenhos e discussões}
 
 
 
