@@ -5,7 +5,7 @@ import numpy as np
 
 load_dotenv() 
 
-caminho_csv = os.getenv("dataset_SP_path")
+caminho_csv = os.getenv("dataset_original")
 caminho_dicionario = os.getenv("dataset_dictionary_path")
 caminho_csv_normalizado = os.path.normpath(caminho_csv)
 caminho_dicionario_normalizado = os.path.normpath(caminho_dicionario)
@@ -14,27 +14,8 @@ def renomear_colunas(df, cols_antigas, cols_novas):
     mapeamento = dict(zip(cols_antigas, cols_novas))
     return df.rename(columns=mapeamento)
 
-mapeamento_idade = {
-    '16 anos ou menos.': 16,
-    '17 anos.': 17,
-    '18 anos.': 18,
-    '19 anos.': 19,
-    '20 anos.': 20,
-    '21 anos ou mais.': 21,
-    'Branco': np.nan,
-    'Nulo': np.nan
-}
-
-cols_preencher = [
-    'Variável',
-    'Tipo',
-    'Tamanho',
-    'Código da Questão',
-    'Descrição (texto da pergunta)'
-]
-
-colunas = ['TX_RESP_Q01',
-                   'TX_RESP_Q08',            #Nome das colunas antes de alterar
+nome_original_colunas = ['TX_RESP_Q01',
+                   'TX_RESP_Q08',            
                   'TX_RESP_Q09',
                   'TX_RESP_Q10c',
                   'TX_RESP_Q10e',
@@ -55,7 +36,7 @@ colunas = ['TX_RESP_Q01',
                   ]
 
 
-colunas_novas = ['Genero_Alunos', 
+novos_nomes_colunas = ['Genero_Alunos', 
                  'Escolaridade_Mae',         #Nome das colunas apos alterar os nomes 
                  'Escolaridade_Pai',
                  'Incentivo_Estudos_Pais',
@@ -76,12 +57,23 @@ colunas_novas = ['Genero_Alunos',
                  'Idade_Aluno'
                  ]
 
+cols_preencher = [
+    'Variável',
+    'Tipo',
+    'Tamanho',
+    'Código da Questão',
+    'Descrição (texto da pergunta)'
+]
 
-dataset = pd.read_csv(caminho_csv_normalizado, sep=';', usecols=colunas)                  
+colunas_filtro = nome_original_colunas + ['IN_PUBLICA', 'ID_UF']
+dataset = pd.read_csv(caminho_csv_normalizado, sep=';', usecols=colunas_filtro)                  
+df_filtrado = dataset[(dataset["IN_PUBLICA"] == 1) & (dataset["ID_UF"] == 35)].copy()
+df_filtrado = df_filtrado.drop(columns=['IN_PUBLICA', 'ID_UF'])
 
-dataset = dataset.replace({
-    '.': np.nan,
-    '*': np.nan
+df_filtrado = df_filtrado.replace({
+    np.nan: 'NULO',
+    '.': 'BRANCO',
+    '*': 'NULO'
 })
 
 df_dicionario = pd.read_csv(caminho_dicionario_normalizado, sep=';', skiprows=99)
@@ -98,13 +90,10 @@ for var in df_dicionario['Variável'].unique():
     
     mapas[var] = mapa
     
-for col in dataset.columns:
+for col in df_filtrado.columns:
     if col in mapas:
-        dataset[col] = dataset[col].map(mapas[col]).fillna(dataset[col])
+        df_filtrado[col] = df_filtrado[col].map(mapas[col]).fillna(df_filtrado[col])
 
+df_filtrado = renomear_colunas(df_filtrado, nome_original_colunas, novos_nomes_colunas)
 
-dataset = renomear_colunas(dataset, colunas, colunas_novas)
-
-dataset['Idade_Aluno'] = dataset['Idade_Aluno'].map(mapeamento_idade)
-
-dataset.to_csv('dataset_mapeado_NaN.csv', sep=';', index=False, encoding='utf-8-sig')
+df_filtrado.to_csv('dataset_mapeado_filtrado.csv', sep=';', index=False, encoding='utf-8-sig')

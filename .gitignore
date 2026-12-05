@@ -3,9 +3,15 @@
 .vscode
 
 venv
+.venv
 
 *.csv
+*.csv.gz
 
 *.xlsx
+
+*.pyc
+
+resultados_execucao/
 
 __pycache__/

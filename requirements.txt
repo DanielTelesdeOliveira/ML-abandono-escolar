@@ -1,0 +1,26 @@
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.9.1
+openpyxl==3.1.5
+
+# Análise estatística, visualização e manipulação de dados
+scipy
+statsmodels
+matplotlib
+seaborn
+python-dotenv
+
+# Imputação de dados ausentes
+miceforest
+lightgbm
+
+# Experimentos de aprendizado de máquina e balanceamento
+imbalanced-learn
+xgboost
+
+# Download de arquivos usados nos notebooks
+gdown
+
+# Execução dos notebooks
+jupyter
+ipykernel

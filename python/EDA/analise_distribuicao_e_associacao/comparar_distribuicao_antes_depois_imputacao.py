@@ -41,7 +41,7 @@ load_dotenv()
 
 caminho_csv = os.getenv("dataset_NaN")
 caminho_csv_normalizado = os.path.normpath(caminho_csv)
-caminho_imputado = os.getenv("dataset_remocao_miceforest")
+caminho_imputado = os.getenv("dataset_imputado")
 caminho_imputado_normalizado = os.path.normpath(caminho_imputado)
 
 df = pd.read_csv(caminho_csv_normalizado, encoding="utf-8", sep=";")
